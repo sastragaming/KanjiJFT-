@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard Kanji JFT - NichiniKaigoSchool (613 Kanji Lengkap)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        jp: ['Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            bg: '#05050A',
+                            card: '#0B0F1A',
+                            blue: '#00E5FF',
+                            yellow: '#FFE600',
+                            border: '#1B253A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* === TEMA GELAP NEON (EYE-FRIENDLY) === */
+        html.dark body {
+            background-color: #0B1020;
+            color: #E8EEF7;
+            background-image:
+                radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.12), transparent 45%),
+                radial-gradient(circle at 86% 90%, rgba(250, 204, 21, 0.08), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.55), transparent 70%);
+            background-attachment: fixed;
+        }
+
+        /* === TEMA TERANG === */
+        html:not(.dark) body {
+            background-color: #F3F6FB;
+            color: #0F172A;
+            background-image:
+                radial-gradient(circle at 10% 10%, rgba(2, 132, 199, 0.06), transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(234, 179, 8, 0.08), transparent 40%);
+        }
+
+        /* Efek Neon Glow (Soft & Nyaman di Mata) */
+        html.dark .neon-glow-blue {
+            box-shadow: 0 0 16px rgba(56, 189, 248, 0.22), inset 0 0 10px rgba(56, 189, 248, 0.06);
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+        html.dark .neon-glow-yellow {
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.22), inset 0 0 10px rgba(250, 204, 21, 0.06);
+            border-color: rgba(250, 204, 21, 0.65);
+        }
+        html.dark .neon-text-blue {
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
+        }
+        html.dark .neon-text-yellow {
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.38);
+        }
+
+        /* Permukaan Kartu 3D */
+        html.dark .neon-card-front {
+            background: linear-gradient(155deg, #131B31 0%, #0E1526 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65), 0 0 26px rgba(56, 189, 248, 0.12);
+        }
+        html.dark .neon-card-back {
+            background: linear-gradient(155deg, #172038 0%, #10172A 100%);
+            border: 1.5px solid rgba(250, 204, 21, 0.45);
+            box-shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65), 0 0 26px rgba(250, 204, 21, 0.1);
+        }
+
+        /* Watermark */
+        .watermark-badge {
+            position: fixed;
+            bottom: 12px;
+            right: 14px;
+            z-index: 40;
+            pointer-events: none;
+            user-select: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 5px 11px;
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+        }
+        html.dark .watermark-badge {
+            background: rgba(15, 23, 42, 0.68);
+            color: rgba(186, 230, 253, 0.78);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+        html:not(.dark) .watermark-badge {
+            background: rgba(255, 255, 255, 0.78);
+            color: rgba(30, 41, 59, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        html:not(.dark) .neon-card-front {
+            background: #FFFFFF;
+            border: 2px solid #0284C7;
+            box-shadow: 0 14px 30px -10px rgba(2, 132, 199, 0.2);
+        }
+        html:not(.dark) .neon-card-back {
+            background: #FFFDF4;
+            border: 2px solid #EAB308;
+            box-shadow: 0 14px 30px -10px rgba(234, 179, 8, 0.25);
+        }
+
+        /* 3D Flip Animation */
+        .perspective-1200 {
+            perspective: 1200px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Fix mode malam pada header & judul */
+        html.dark header {
+            background-color: rgba(11, 16, 32, 0.92) !important;
+            color: #E8EEF7 !important;
+            border-color: rgba(30, 41, 59, 0.85) !important;
+        }
+        html.dark header h1 {
+            color: #E8EEF7 !important;
+        }
+
+        /* Animasi smooth untuk kartu & elemen */
+        .flip-card-inner {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        }
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .card-enter {
+            animation: cardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #0B1020;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #1B253A;
+            border-radius: 4px;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #00E5FF;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased transition-colors duration-300 selection:bg-cyan-400 selection:text-black">
+
+    <!-- Navbar / Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-[#0B1020]/90 border-b border-slate-200 dark:border-slate-800/80 text-slate-900 dark:text-[#E8EEF7]">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-600 dark:bg-neon-blue/15 border border-sky-700 dark:border-neon-blue flex items-center justify-center font-jp font-black text-white dark:text-neon-blue text-lg dark:neon-text-blue">
+                    漢
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-[#E8EEF7]">
+                        Flashcard Kanji <span class="text-sky-600 dark:text-neon-blue dark:neon-text-blue">JFT</span>
+                        <span class="text-amber-500 dark:text-neon-yellow dark:neon-text-yellow">Neon</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">613 Kanji Lengkap • #1 魚 – #613 役に立ちます</p>
+                </div>
+            </div>
+
+            <button id="themeToggle" onclick="toggleTheme()" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-neon-yellow/60 bg-slate-100 dark:bg-neon-yellow/10 text-slate-800 dark:text-neon-yellow hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                <span id="themeIcon">☀️</span>
+                <span id="themeLabel" class="hidden sm:inline">Tema Terang</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-5 sm:py-6 space-y-6">
+
+        <!-- Statistik & Progress Bar -->
+        <section class="space-y-3">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                <div class="rounded-2xl p-3 sm:p-4 bg-white dark:bg-[#11182C] border border-slate-200 dark:border-neon-blue/30 text-center">
+                    <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Kanji</div>
+                    <div id="statTotal" class="text-2xl sm:text-3xl font-black text-sky-600 dark:text-neon-blue mt-0.5">613</div>
+                </div>
+                <div class="rounded-2xl p-3 sm:p-4 bg-white dark:bg-[#11182C] border border-slate-200 dark:border-neon-yellow/40 text-center">
+                    <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sudah Dihafal</div>
+                    <div id="statMastered" class="text-2xl sm:text-3xl font-black text-amber-500 dark:text-neon-yellow mt-0.5">0</div>
+                </div>
+                <div class="rounded-2xl p-3 sm:p-4 bg-white dark:bg-[#11182C] border border-slate-200 dark:border-rose-500/30 text-center">
+                    <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Belum Dihafal</div>
+                    <div id="statUnmastered" class="text-2xl sm:text-3xl font-black text-rose-500 dark:text-rose-400 mt-0.5">613</div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="rounded-2xl p-3 bg-white dark:bg-[#11182C] border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                    <span class="text-slate-600 dark:text-slate-300">Progres Hafalan</span>
+                    <span id="progressText" class="text-amber-600 dark:text-neon-yellow font-bold">0 / 613 (0%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-400 dark:from-neon-blue dark:to-neon-yellow transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Panel Filter & Acak -->
+        <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#11182C] p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-3 sm:flex gap-1.5" role="tablist">
+                <button id="tab-all" onclick="setFilter('all')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    Semua (613)
+                </button>
+                <button id="tab-unmastered" onclick="setFilter('unmastered')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    Belum Hafal
+                </button>
+                <button id="tab-mastered" onclick="setFilter('mastered')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer">
+                    Sudah Hafal
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="shuffleBtn" onclick="toggleShuffle()" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                    </svg>
+                    <span id="shuffleText">Acak: OFF</span>
+                </button>
+
+                <button onclick="openResetModal()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Reset Hafalan</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Area Flashcard 3D -->
+        <section class="flex flex-col items-center space-y-4">
+            <div class="w-full max-w-xl flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 px-1">
+                <span id="cardCounter">Kartu 1 dari 613</span>
+                <span id="cardStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold">Belum Dihafal</span>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden w-full max-w-xl h-80 sm:h-96 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center p-6 text-center bg-white/50 dark:bg-[#11182C]/60">
+                <div class="text-4xl mb-3">✨</div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Tidak ada kartu di kategori ini</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm">Pilih tab filter lain atau reset hafalan untuk mulai menghafal kembali.</p>
+                <button onclick="setFilter('all')" class="mt-4 px-4 py-2 rounded-xl text-sm font-bold bg-sky-600 dark:bg-neon-blue text-white dark:text-[#05050A] cursor-pointer hover:opacity-90">
+                    Lihat Semua (613)
+                </button>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div id="cardWrapper" class="perspective-1200 w-full max-w-xl h-[370px] sm:h-[400px] cursor-pointer select-none" onclick="flipCard()">
+                <div id="flashcard" class="flip-card w-full h-full">
+                    <div class="flip-card-inner">
+                        <!-- Depan -->
+                        <div class="flip-card-front neon-card-front flex flex-col items-center justify-between p-6 sm:p-8 text-center">
+                            <div class="w-full flex items-center justify-between">
+                                <span id="frontNumber" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-neon-blue/15 text-sky-700 dark:text-neon-blue border border-sky-200 dark:border-neon-blue/40">#1</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Sisi Depan</span>
+                            </div>
+
+                            <div class="my-auto px-2">
+                                <div id="frontKanji" class="font-jp font-black text-6xl sm:text-7xl tracking-wide text-slate-900 dark:text-neon-blue dark:neon-text-blue leading-tight break-words">
+                                    魚
+                                </div>
+                            </div>
+
+                            <div class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                                Klik kartu atau tekan <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[11px] font-bold">Spasi</kbd> untuk balik
+                            </div>
+                        </div>
+
+                        <!-- Belakang -->
+                        <div class="flip-card-back neon-card-back flex flex-col justify-between p-5 sm:p-7">
+                            <div class="w-full flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                                <span id="backNumber" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-neon-yellow/15 text-amber-800 dark:text-neon-yellow border border-amber-300 dark:border-neon-yellow/50">#1</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Bacaan, Arti & Contoh</span>
+                            </div>
+
+                            <div class="text-center my-2 space-y-1">
+                                <div id="backReading" class="font-jp text-lg sm:text-xl font-bold text-sky-600 dark:text-neon-blue">さかな</div>
+                                <div id="backKanji" class="font-jp font-black text-3xl sm:text-5xl text-slate-900 dark:text-white">魚</div>
+                                <div id="backMeaning" class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-neon-yellow dark:neon-text-yellow pt-0.5">Ikan</div>
+                            </div>
+
+                            <div class="rounded-xl p-3.5 sm:p-4 bg-white/85 dark:bg-[#0B1020]/88 border border-amber-200 dark:border-neon-yellow/35 text-left space-y-1">
+                                <div class="text-[10px] font-bold uppercase tracking-widest text-amber-600 dark:text-neon-yellow">Contoh Kalimat (例文)</div>
+                                <div id="backSentenceJp" class="font-jp text-base sm:text-lg font-bold text-slate-900 dark:text-white">魚を食べます。</div>
+                                <div id="backSentenceFuri" class="font-jp text-xs sm:text-sm font-semibold text-sky-600 dark:text-sky-300">さかなをたべます。</div>
+                                <div id="backSentenceId" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">Saya makan ikan.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Status Hafalan -->
+            <div id="actionControls" class="w-full max-w-xl grid grid-cols-2 gap-3">
+                <button onclick="markCard(false)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base border-2 border-rose-400/70 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/25 active:scale-95 transition-all cursor-pointer">
+                    <span>✕</span> Belum Dihafal <span class="hidden sm:inline text-xs opacity-70">(2)</span>
+                </button>
+                <button onclick="markCard(true)" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base border-2 border-amber-500 dark:border-neon-yellow bg-amber-400 dark:bg-neon-yellow/20 text-slate-900 dark:text-neon-yellow dark:neon-glow-yellow hover:opacity-90 active:scale-95 transition-all cursor-pointer">
+                    <span>✓</span> Sudah Dihafal <span class="hidden sm:inline text-xs opacity-70">(1)</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Kartu -->
+            <div id="navControls" class="w-full max-w-xl flex items-center justify-between gap-3">
+                <button onclick="prevCard()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border border-slate-300 dark:border-neon-blue/50 bg-white dark:bg-[#11182C] text-slate-800 dark:text-neon-blue hover:bg-slate-50 dark:hover:bg-neon-blue/10 active:scale-95 transition-all cursor-pointer">
+                    ← Sebelumnya
+                </button>
+                <button onclick="flipCard()" class="py-3 px-5 rounded-xl font-bold text-sm bg-sky-600 dark:bg-neon-blue text-white dark:text-[#05050A] hover:opacity-90 active:scale-95 transition-all cursor-pointer">
+                    Balik
+                </button>
+                <button onclick="nextCard()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm border border-slate-300 dark:border-neon-blue/50 bg-white dark:bg-[#11182C] text-slate-800 dark:text-neon-blue hover:bg-slate-50 dark:hover:bg-neon-blue/10 active:scale-95 transition-all cursor-pointer">
+                    Selanjutnya →
+                </button>
+            </div>
+
+            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+                Pintasan keyboard: <kbd class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">←</kbd>/<kbd class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">→</kbd> pindah kartu • <kbd class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">Spasi</kbd> balik • <kbd class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">1</kbd> Sudah Hafal • <kbd class="px-1 py-0.5 rounded bg-slate-200 dark:bg-slate-800">2</kbd> Belum Hafal
+            </p>
+        </section>
+
+        <!-- Daftar Kosakata Lengkap (Paginated) -->
+        <section class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        Daftar Kosakata Lengkap
+                        <span id="listCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-neon-blue/15 text-sky-700 dark:text-neon-blue">613 item</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Mengikuti urutan aktif & filter. Klik tombol status untuk menandai hafalan langsung.</p>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-semibold">
+                    <span class="text-slate-500 dark:text-slate-400">Halaman:</span>
+                    <button onclick="changePage(-1)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#11182C] cursor-pointer hover:border-sky-500 dark:hover:border-neon-blue">←</button>
+                    <span id="pageIndicator" class="min-w-[68px] text-center font-bold text-slate-800 dark:text-neon-blue">1 / 13</span>
+                    <button onclick="changePage(1)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#11182C] cursor-pointer hover:border-sky-500 dark:hover:border-neon-blue">→</button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative">
+                <svg class="w-5 h-5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" id="searchInput" oninput="onSearchInput()" placeholder="Cari nomor (1-613), kanji, cara baca, atau arti Indonesia..."
+                    class="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-[#11182C] border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-sky-500 dark:focus:border-neon-blue text-sm text-slate-900 dark:text-white transition-colors">
+            </div>
+
+            <!-- Grid Kosakata -->
+            <div id="vocabList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- Diisi otomatis via JavaScript -->
+            </div>
+
+            <!-- Pagination Bawah -->
+            <div class="flex items-center justify-center gap-2 pt-2">
+                <button id="prevPageBtn" onclick="changePage(-1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-neon-blue/50 bg-white dark:bg-[#11182C] text-slate-800 dark:text-neon-blue cursor-pointer disabled:opacity-40">
+                    ← Sebelumnya
+                </button>
+                <span id="pageInfoBottom" class="text-xs sm:text-sm font-bold px-3 text-slate-600 dark:text-slate-300">Halaman 1 dari 13</span>
+                <button id="nextPageBtn" onclick="changePage(1)" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-neon-blue/50 bg-white dark:bg-[#11182C] text-slate-800 dark:text-neon-blue cursor-pointer disabled:opacity-40">
+                    Selanjutnya →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Konfirmasi Reset -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-[#11182C] border border-slate-200 dark:border-rose-500/50 p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Reset Semua Hafalan?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">
+                Semua status <strong>Sudah Dihafal</strong> akan dikembalikan menjadi <strong>Belum Dihafal (0 / 613)</strong>.
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer">
+                    Batal
+                </button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">
+                    Ya, Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Format ringkas agar cepat dimuat: [id, kanji, reading, meaning, exampleJp, exampleId]
+        // Semua 613 Kanji dari Kanji JFT 613.pdf (#1 魚 s.d. #613 役に立ちます)
+        const RAW_KANJI_613 = [
+            [1,"魚","さかな","Ikan","魚を食べます。","Saya makan ikan."],
+            [2,"肉","にく","Daging","肉が好きです。","Saya suka daging."],
+            [3,"卵","たまご","Telur","卵を買います。","Saya membeli telur."],
+            [4,"水","みず","Air","水を飲みます。","Saya minum air."],
+            [5,"食べます","たべます","Makan","パンを食べます。","Saya makan roti."],
+            [6,"飲みます","のみます","Minum","お茶を飲みます。","Saya minum teh."],
+            [7,"大きい","おおきい","Besar","大きい家です。","Rumah yang besar."],
+            [8,"小さい","ちいさい","Kecil","小さい店です。","Toko yang kecil."],
+            [9,"新しい","あたらしい","Baru","新しい靴です。","Sepatu yang baru."],
+            [10,"古い","ふるい","Lama, usang","古い時計です。","Jam yang lama."],
+            [11,"~時","~じ","~ jam","今、三時です。","Sekarang jam 3."],
+            [12,"~分","~ふん・ぷん・ぶん","~ menit","五分待ちます。","Menunggu 5 menit."],
+            [13,"~半","~はん","~ setengah","七時半です。","Jam setengah 8."],
+            [14,"月曜日","げつようび","Senin","月曜日に行きます。","Pergi hari Senin."],
+            [15,"火曜日","かようび","Selasa","火曜日に会います。","Bertemu hari Selasa."],
+            [16,"水曜日","すいようび","Rabu","水曜日は休みです。","Hari Rabu libur."],
+            [17,"木曜日","もくようび","Kamis","木曜日に勉強します。","Belajar hari Kamis."],
+            [18,"金曜日","きんようび","Jumat","金曜日は忙しいです。","Hari Jumat sibuk."],
+            [19,"土曜日","どようび","Sabtu","土曜日に買い物します。","Belanja hari Sabtu."],
+            [20,"日曜日","にちようび","Minggu","日曜日は家にいます。","Hari Minggu di rumah."],
+            [21,"言います","いいます","Berkata","「はい」と言います。","Mengucapkan 'ya'."],
+            [22,"話します","はなします","Berbicara","日本語で話します。","Berbicara bahasa Jepang."],
+            [23,"読みます","よみます","Membaca","本を読みます。","Saya membaca buku."],
+            [24,"見ます","みます","Melihat","映画を見ます。","Menonton film."],
+            [25,"聞きます","ききます","Mendengarkan","音楽を聞きます。","Mendengarkan musik."],
+            [26,"書きます","かきます","Menulis","手紙を書きます。","Menulis surat."],
+            [27,"一","いち","Satu","一つください。","Minta satu."],
+            [28,"二","に","Dua","二時に会いましょう。","Mari bertemu jam 2."],
+            [29,"三","さん","Tiga","三回読みました。","Dibaca 3 kali."],
+            [30,"四","よん・し","Empat","家族は四人です。","Keluarga ada 4 orang."],
+            [31,"五","ご","Lima","五時に終わります。","Selesai jam 5."],
+            [32,"六","ろく","Enam","六時に起きます。","Bangun jam 6."],
+            [33,"七","なな・しち","Tujuh","七時に食べます。","Makan jam 7."],
+            [34,"八","はち","Delapan","八月に帰ります。","Pulang bulan Agustus."],
+            [35,"九","きゅう","Sembilan","九時に寝ます。","Tidur jam 9."],
+            [36,"十","じゅう","Sepuluh","十分で着きます。","Tiba dalam 10 menit."],
+            [37,"~年","~ねん","~ tahun","来年行きます。","Pergi tahun depan."],
+            [38,"~月","~がつ","~ bulan","今月は五月です。","Bulan ini bulan Mei."],
+            [39,"~日","~にち","~ tanggal","五日は休みです。","Tanggal 5 libur."],
+            [40,"東","ひがし","Timur","東から出ます。","Terbit dari timur."],
+            [41,"西","にし","Barat","駅の西です。","Di barat stasiun."],
+            [42,"南","みなみ","Selatan","南へ行きます。","Pergi ke selatan."],
+            [43,"北","きた","Utara","北は寒いです。","Di utara dingin."],
+            [44,"~口","~ぐち","pintu ~","出口はどこですか。","Di mana pintu keluar?"],
+            [45,"東口","ひがしぐち","Pintu timur","東口で待ちます。","Menunggu di pintu timur."],
+            [46,"西口","にしぐち","Pintu barat","西口を出ます。","Keluar dari pintu barat."],
+            [47,"南口","みなみぐち","Pintu selatan","南口に店があります。","Ada toko di pintu selatan."],
+            [48,"北口","きたぐち","Pintu utara","北口で会います。","Bertemu di pintu utara."],
+            [49,"買います","かいます","Membeli","服を買います。","Membeli baju."],
+            [50,"買い物","かいもの","Belanja","買い物に行きます。","Pergi berbelanja."],
+            [51,"お金","おかね","Uang","お金がありません。","Tidak punya uang."],
+            [52,"~円","~えん","~ yen","五百円です。","Harganya 500 yen."],
+            [53,"百","ひゃく","100","百ページあります。","Ada 100 halaman."],
+            [54,"千","せん","1000","千円借りました。","Meminjam 1000 yen."],
+            [55,"万","まん","10000","一万円払います。","Membayar 10.000 yen."],
+            [56,"百円","ひゃくえん","100 yen","水は百円です。","Air seharga 100 yen."],
+            [57,"千円","せんえん","1000 yen","千円札を出します。","Mengeluarkan uang 1000 yen."],
+            [58,"一万円","いちまんえん","10000 yen","一万円かかりました。","Menghabiskan 10.000 yen."],
+            [59,"行きます","いきます","Pergi","会社へ行きます。","Pergi ke perusahaan."],
+            [60,"来ます","きます","Datang","友達が来ます。","Teman akan datang."],
+            [61,"会います","あいます","Bertemu","先生に会います。","Bertemu dengan guru."],
+            [62,"休みます","やすみます","Libur, istirahat","少し休みます。","Istirahat sebentar."],
+            [63,"日本","にほん","Jepang","日本に住みます。","Tinggal di Jepang."],
+            [64,"東京","とうきょう","Tokyo","東京へ行きます。","Pergi ke Tokyo."],
+            [65,"私","わたし","Saya","私は学生です。","Saya adalah siswa."],
+            [66,"父","ちち","Ayah","父は元気です。","Ayah saya sehat."],
+            [67,"母","はは","Ibu","母と料理します。","Memasak dengan ibu."],
+            [68,"子供","こども","Anak","子供が遊びます。","Anak-anak bermain."],
+            [69,"男","おとこ","Laki-laki","男の人です。","Seorang laki-laki."],
+            [70,"女","おんな","Perempuan","女の人です。","Seorang perempuan."],
+            [71,"人","ひと","Orang","親切な人です。","Orang yang ramah."],
+            [72,"お父さん","おとうさん","Ayah (orang lain)","お父さんはお元気ですか。","Apakah ayahmu sehat?"],
+            [73,"お母さん","おかあさん","Ibu (orang lain)","お母さんに会いました。","Bertemu ibumu."],
+            [74,"何人","なんにん","Berapa orang?","全部で何人ですか。","Totalnya berapa orang?"],
+            [75,"国","くに","Negara","国へ帰ります。","Pulang ke negara asal."],
+            [76,"外国","がいこく","Luar negeri","外国で働きます。","Bekerja di luar negeri."],
+            [77,"~語","~ご","~ Bahasa","何語を話しますか。","Bicara bahasa apa?"],
+            [78,"日本語","にほんご","Bahasa Jepang","日本語を勉強します。","Belajar bahasa Jepang."],
+            [79,"英語","えいご","Bahasa Inggris","英語が少し分かります。","Sedikit paham bahasa Inggris."],
+            [80,"中国語","ちゅうごくご","Bahasa China","中国語を習います。","Belajar bahasa China."],
+            [81,"~人","~じん・~にん","~ orang","三人来ました。","Tiga orang telah datang."],
+            [82,"日本人","にほんじん","Orang Jepang","日本人の友達です。","Teman orang Jepang."],
+            [83,"好き","すき","Suka","音楽が好きです。","Saya suka musik."],
+            [84,"本","ほん","Buku","この本は面白いです。","Buku ini menarik."],
+            [85,"読書","どくしょ","Bacaan","趣味は読書です。","Hobi saya membaca."],
+            [86,"何","なに","Apa?","何を食べますか。","Mau makan apa?"],
+            [87,"春","はる","Musim semi","春は暖かいです。","Musim semi hangat."],
+            [88,"夏","なつ","Musim panas","夏は暑いです。","Musim panas panas."],
+            [89,"秋","あき","Musim gugur","秋は涼しいです。","Musim gugur sejuk."],
+            [90,"冬","ふゆ","Musim dingin","冬は寒いです。","Musim dingin dingin."],
+            [91,"今","いま","Sekarang","今、勉強中です。","Sekarang sedang belajar."],
+            [92,"花","はな","Bunga","きれいな花です。","Bunga yang cantik."],
+            [93,"海","うみ","Laut","海で泳ぎます。","Berenang di laut."],
+            [94,"山","やま","Gunung","山に登ります。","Mendaki gunung."],
+            [95,"川","かわ","Sungai","川が流れています。","Sungai sedang mengalir."],
+            [96,"今日","きょう","Hari ini","今日はいい天気です。","Hari ini cuaca cerah."],
+            [97,"天気","てんき","Cuaca","明日の天気は晴れです。","Cuaca besok cerah."],
+            [98,"晴れ","はれ","Cerah","今日は晴れです。","Hari ini cerah."],
+            [99,"雨","あめ","Hujan","雨が降っています。","Sedang turun hujan."],
+            [100,"雪","ゆき","Salju","雪が白いです。","Salju itu putih."],
+            [101,"雲","くも","Mendung / awan","雲が多いですね。","Banyak awan ya."],
+            [102,"風","かぜ","Angin","風が強いです。","Anginnya kencang."],
+            [103,"空","そら","Langit","空が青いです。","Langitnya biru."],
+            [104,"町","まち","Kota","静かな町です。","Kota yang tenang."],
+            [105,"店","みせ","Toko","あの店へ行きます。","Pergi ke toko itu."],
+            [106,"人気","にんき","Popularitas, ketenaran","人気の店です。","Toko yang populer."],
+            [107,"多い","おおい","Banyak","人が多いです。","Banyak orang."],
+            [108,"少ない","すくない","Sedikit","時間が少ないです。","Waktunya sedikit."],
+            [109,"高い","たかい","Mahal","これは高いです。","Ini mahal."],
+            [110,"安い","やすい","Murah","この店は安いです。","Toko ini murah."],
+            [111,"広い","ひろい","Luas","部屋が広いです。","Kamarnya luas."],
+            [112,"道","みち","Jalan","道を歩きます。","Berjalan di jalan."],
+            [113,"通り","とおり","Jalan raya","大きい通りです。","Jalan raya yang besar."],
+            [114,"右","みぎ","Kanan","右へ曲がります。","Belok ke kanan."],
+            [115,"左","ひだり","Kiri","左にあります。","Ada di sebelah kiri."],
+            [116,"一つ","ひとつ","Satu buah","りんごを一つください。","Minta satu apel."],
+            [117,"二つ","ふたつ","Dua buah","二つ買いました。","Membeli dua buah."],
+            [118,"赤い","あかい","Merah","赤い車です。","Mobil berwarna merah."],
+            [119,"青い","あおい","Biru","青い空です。","Langit berwarna biru."],
+            [120,"黒い","くろい","Hitam","黒いかばんです。","Tas berwarna hitam."],
+            [121,"白い","しろい","Putih","白いシャツです。","Kemeja putih."],
+            [122,"時間","じかん","Waktu","時間がありません。","Tidak ada waktu."],
+            [123,"場所","ばしょ","Tempat","集合場所です。","Tempat berkumpul."],
+            [124,"駅","えき","Stasiun","駅は近いです。","Stasiunnya dekat."],
+            [125,"日","ひ","Matahari / hari","いい日ですね。","Hari yang indah ya."],
+            [126,"出かけます","でかけます","Meninggalkan rumah","朝、出かけます。","Pagi pergi keluar rumah."],
+            [127,"待ちます","まちます","Menunggu","ここで待ちます。","Menunggu di sini."],
+            [128,"止まります","とまります","Berhenti","バスが止まります。","Bus berhenti."],
+            [129,"食事","しょくじ","Makan bersama","一緒に食事します。","Makan bersama."],
+            [130,"仕事","しごと","Pekerjaan","仕事は楽しいです。","Pekerjaan menyenangkan."],
+            [131,"前","まえ","Sebelum / depan","駅の前です。","Di depan stasiun."],
+            [132,"後","あと","Setelah","後で連絡します。","Nanti saya hubungi."],
+            [133,"朝","あさ","Pagi","朝、走ります。","Pagi hari berlari."],
+            [134,"昼","ひる","Siang","昼ご飯を食べます。","Makan siang."],
+            [135,"夜","よる","Malam","夜は静かです。","Malam hari tenang."],
+            [136,"乗ります","のります","Naik","電車に乗ります。","Naik kereta."],
+            [137,"学校","がっこう","Sekolahan","学校へ行きます。","Pergi ke sekolah."],
+            [138,"小学校","しょうがっこう","SD","弟は小学校です。","Adik masih SD."],
+            [139,"中学校","ちゅうがっこう","SMP","中学校の友達です。","Teman SMP."],
+            [140,"高校","こうこう","SMA","高校で勉強します。","Belajar di SMA."],
+            [141,"大学","だいがく","Universitas","大学へ行きます。","Pergi ke universitas."],
+            [142,"先生","せんせい","Guru","親切な先生です。","Guru yang ramah."],
+            [143,"学生","がくせい","Murid, siswa","私は学生です。","Saya adalah murid."],
+            [144,"~年生","~ねんせい","Kelas ~","二年生です。","Kelas dua."],
+            [145,"勉強","べんきょう","Pelajaran","毎日勉強します。","Belajar setiap hari."],
+            [146,"文化","ぶんか","Kebudayaan","日本の文化です。","Budaya Jepang."],
+            [147,"音楽","おんがく","Musik","音楽を聞きます。","Mendengarkan musik."],
+            [148,"旅行","りょこう","Wisata","京都へ旅行します。","Berwisata ke Kyoto."],
+            [149,"留学","りゅうがく","Belajar di luar negeri","日本へ留学します。","Belajar ke Jepang."],
+            [150,"友達","ともだち","Teman","友達と遊びます。","Bermain dengan teman."],
+            [151,"楽しい","たのしい","Gembira","とても楽しいです。","Sangat menyenangkan."],
+            [152,"週","しゅう","Minggu","週に二回行きます。","Pergi dua kali seminggu."],
+            [153,"~回","~かい","~ kali","一回見ました。","Sudah lihat sekali."],
+            [154,"食べ物","たべもの","Makanan","日本の食べ物です。","Makanan Jepang."],
+            [155,"飲物","のみもの","Minuman","飲物を買います。","Membeli minuman."],
+            [156,"お茶","おちゃ","Teh hijau","お茶をどうぞ。","Silakan teh hijaunya."],
+            [157,"お酒","おさけ","Sake","お酒は飲みません。","Tidak minum sake."],
+            [158,"作ります","つくります","Membuat","料理を作ります。","Membuat masakan."],
+            [159,"持っていきます","もっていきます","Membawa pergi","傘を持っていきます。","Membawa payung."],
+            [160,"お願いします","おねがいします","Tolong","よろしくお願いします。","Mohon bantuannya."],
+            [161,"料理","りょうり","Masakan","インドネシア料理です。","Masakan Indonesia."],
+            [162,"味","あじ","Rasa","いい味ですね。","Rasanya enak ya."],
+            [163,"色","いろ","Warna","好きな色は青です。","Warna favorit biru."],
+            [164,"野菜","やさい","Sayuran","野菜を食べます。","Makan sayuran."],
+            [165,"少し","すこし","Sedikit","少し分かりました。","Sedikit mengerti."],
+            [166,"中","なか","Dalam","部屋の中にいます。","Di dalam kamar."],
+            [167,"入っています","はいっています","Masuk / berisi","水が入っています。","Ada air di dalamnya."],
+            [168,"会社","かいしゃ","Perusahaan","会社で働きます。","Bekerja di perusahaan."],
+            [169,"本社","ほんしゃ","Kantor pusat","本社は東京です。","Kantor pusat di Tokyo."],
+            [170,"支社","ししゃ","Kantor cabang","支社へ行きます。","Pergi ke kantor cabang."],
+            [171,"出張","しゅっちょう","Dinas luar kota","大阪へ出張します。","Dinas ke Osaka."],
+            [172,"空港","くうこう","Bandara","空港で待ちます。","Menunggu di bandara."],
+            [173,"出発","しゅっぱつ","Keberangkatan","八時に出発します。","Berangkat jam 8."],
+            [174,"到着","とうちゃく","Kedatangan","もうすぐ到着します。","Sebentar lagi tiba."],
+            [175,"午前","ごぜん","AM (pagi)","午前九時です。","Jam 9 pagi."],
+            [176,"午後","ごご","PM (siang/sore)","午後二時です。","Jam 2 siang."],
+            [177,"自分","じぶん","Sendiri","自分で作ります。","Membuat sendiri."],
+            [178,"電話","でんわ","Telepon","電話をかけます。","Menelepon."],
+            [179,"電気","でんき","Listrik","電気をつけます。","Menyalakan lampu."],
+            [180,"電車","でんしゃ","Kereta","電車が速いです。","Keretanya cepat."],
+            [181,"車","くるま","Mobil","車で行きます。","Pergi naik mobil."],
+            [182,"送ります","おくります","Mengirim","メールを送ります。","Mengirim email."],
+            [183,"使います","つかいます","Menggunakan","パソコンを使います。","Menggunakan komputer."],
+            [184,"借ります","かります","Meminjam","本を借ります。","Meminjam buku."],
+            [185,"体","からだ","Badan","体に気をつけて。","Jaga kesehatan."],
+            [186,"頭","あたま","Kepala","頭が痛いです。","Kepala saya sakit."],
+            [187,"目","め","Mata","目が疲れました。","Mata saya lelah."],
+            [188,"口","くち","Mulut","口を開けます。","Membuka mulut."],
+            [189,"耳","みみ","Telinga","耳が聞こえます。","Telinga mendengar."],
+            [190,"手","て","Tangan","手を洗います。","Mencuci tangan."],
+            [191,"足","あし","Kaki","足が痛いです。","Kaki saya sakit."],
+            [192,"上","うえ","Atas","机の上にあります。","Ada di atas meja."],
+            [193,"下","した","Bawah","椅子の下です。","Di bawah kursi."],
+            [194,"毎~","まい~","~ setiap","毎年行きます。","Pergi setiap tahun."],
+            [195,"毎朝","まいあさ","Setiap pagi","毎朝走ります。","Berlari setiap pagi."],
+            [196,"毎日","まいにち","Setiap hari","毎日勉強します。","Belajar setiap hari."],
+            [197,"週末","しゅうまつ","Akhir pekan","週末は休みです。","Akhir pekan libur."],
+            [198,"元気","げんき","Sehat","お元気ですか。","Apa kabar / sehat?"],
+            [199,"外","そと","Luar","外は寒いです。","Di luar dingin."],
+            [200,"起きます","おきます","Bangun tidur","六時に起きます。","Bangun jam 6."],
+            [201,"歩きます","あるきます","Berjalan","公園を歩きます。","Berjalan di taman."],
+            [202,"走ります","はしります","Berlari","朝、走ります。","Berlari di pagi hari."],
+            [203,"泳ぎます","およぎます","Berenang","プールで泳ぎます。","Berenang di kolam."],
+            [204,"お祝い","おいわい","Perayaan","お祝いをします。","Mengadakan perayaan."],
+            [205,"誕生日","たんじょうび","Ulang tahun","誕生日おめでとう。","Selamat ulang tahun."],
+            [206,"結婚","けっこん","Pernikahan","去年結婚しました。","Menikah tahun lalu."],
+            [207,"絵","え","Gambar, lukisan","絵をかきます。","Menggambar lukisan."],
+            [208,"写真","しゃしん","Foto","写真を撮ります。","Mengambil foto."],
+            [209,"時計","とけい","Jam","時計を見ます。","Melihat jam."],
+            [210,"着ます","きます","Memakai pakaian","コートを着ます。","Memakai mantel."],
+            [211,"先~","せん~","~ lalu","先月行きました。","Pergi bulan lalu."],
+            [212,"先週","せんしゅう","Minggu lalu","先週会いました。","Bertemu minggu lalu."],
+            [213,"今月","こんげつ","Bulan ini","今月は忙しいです。","Bulan ini sibuk."],
+            [214,"来年","らいねん","Tahun depan","来年卒業します。","Lulus tahun depan."],
+            [215,"今年","ことし","Tahun ini","今年二十歳です。","Tahun ini 20 tahun."],
+            [216,"去年","きょねん","Tahun lalu","去年日本へ来ました。","Datang ke Jepang tahun lalu."],
+            [217,"家","いえ","Rumah","家に帰ります。","Pulang ke rumah."],
+            [218,"思います","おもいます","Mengira","いいと思います。","Saya kira bagus."],
+            [219,"自己紹介","じこしょうかい","Perkenalan","自己紹介します。","Memperkenalkan diri."],
+            [220,"名前","なまえ","Nama","お名前は何ですか。","Siapa nama Anda?"],
+            [221,"意味","いみ","Arti","意味が分かります。","Mengerti artinya."],
+            [222,"本屋","ほんや","Toko buku","本屋で本を買います。","Membeli buku di toko buku."],
+            [223,"近く","ちかく","Dekat","駅の近くです。","Di dekat stasiun."],
+            [224,"住みます","すみます","Tinggal","日本に住みます。","Tinggal di Jepang."],
+            [225,"働きます","はたらきます","Bekerja","工場で働きます。","Bekerja di pabrik."],
+            [226,"~番目","~ばんめ","Urutan yang ke~","二番目です。","Yang kedua."],
+            [227,"兄","あに","Kakak laki-laki (sendiri)","兄は会社員です。","Kakak laki-laki saya karyawan."],
+            [228,"お兄さん","おにいさん","Kakak laki-laki (orang lain)","お兄さんはお元気ですか。","Apakah kakak laki-lakimu sehat?"],
+            [229,"姉","あね","Kakak perempuan (sendiri)","姉は先生です。","Kakak perempuan saya guru."],
+            [230,"お姉さん","おねえさん","Kakak perempuan (orang lain)","お姉さんは優しいです。","Kakak perempuanmu baik hati."],
+            [231,"弟","おとうと","Adik laki-laki (sendiri)","弟は学生です。","Adik laki-laki saya siswa."],
+            [232,"妹","いもうと","Adik perempuan (sendiri)","妹はかわいいです。","Adik perempuan saya manis."],
+            [233,"家族","かぞく","Keluarga","家族は五人です。","Keluarga saya 5 orang."],
+            [234,"長い","ながい","Panjang","髪が長いです。","Rambutnya panjang."],
+            [235,"短い","みじかい","Pendek","時間が短いです。","Waktunya pendek."],
+            [236,"低い","ひくい","Rendah","背が低いです。","Badannya pendek."],
+            [237,"上手","じょうず","Pandai","日本語が上手ですね。","Bahasa Jepangnya pandai ya."],
+            [238,"歌","うた","Lagu","日本の歌です。","Lagu Jepang."],
+            [239,"歌います","うたいます","Menyanyi","歌を歌います。","Menyanyikan lagu."],
+            [240,"客","きゃく","Tamu","客が多いです。","Banyak tamu."],
+            [241,"注文","ちゅうもん","Pesanan","注文をお願いします。","Tolong catat pesanannya."],
+            [242,"洋食","ようしょく","Makanan barat","洋食が好きです。","Suka makanan barat."],
+            [243,"和食","わしょく","Makanan Jepang","和食を食べます。","Makan makanan Jepang."],
+            [244,"牛肉","ぎゅうにく","Daging sapi","牛肉を買います。","Membeli daging sapi."],
+            [245,"地方","ちほう","Daerah, wilayah","田舎の地方です。","Daerah pedesaan."],
+            [246,"有名","ゆうめい","Terkenal","有名な店です。","Toko yang terkenal."],
+            [247,"生","なま","Mentah","生魚を食べます。","Makan ikan mentah."],
+            [248,"冷たい","つめたい","Dingin (benda)","冷たい水です。","Air dingin."],
+            [249,"ご飯","ごはん","Nasi","ご飯を食べます。","Makan nasi."],
+            [250,"塩","しお","Garam","塩を入れます。","Memasukkan garam."],
+            [251,"全部","ぜんぶ","Semua","全部食べました。","Sudah dimakan semua."],
+            [252,"~方","~かた","Cara ~","読み方が分かりません。","Tidak tahu cara bacanya."],
+            [253,"食べ方","たべかた","Cara makan","食べ方を教えます。","Mengajari cara makan."],
+            [254,"熱い","あつい","Panas (benda)","熱いお茶です。","Teh panas."],
+            [255,"苦手","にがて","Kurang suka / sulit","辛い食べ物は苦手です。","Kurang suka makanan pedas."],
+            [256,"入れます","いれます","Memasukkan","かばんに入れます。","Memasukkan ke tas."],
+            [257,"木","き","Pohon","大きい木です。","Pohon yang besar."],
+            [258,"森","もり","Hutan","森を歩きます。","Berjalan di hutan."],
+            [259,"島","しま","Pulau","きれいな島です。","Pulau yang indah."],
+            [260,"自然","しぜん","Alam","自然が豊かです。","Alamnya kaya."],
+            [261,"船","ふね","Kapal","船で行きます。","Pergi naik kapal."],
+            [262,"暑い","あつい","Panas (cuaca)","今日は暑いです。","Hari ini panas."],
+            [263,"帰ります","かえります","Pulang","家へ帰ります。","Pulang ke rumah."],
+            [264,"予約します","よやくします","Memesan","ホテルを予約します。","Memesan hotel."],
+            [265,"運転します","うんてんします","Menyetir","車を運転します。","Menyetir mobil."],
+            [266,"~中","~ちゅう・~じゅう","Sedang / dalam","今、仕事中です。","Sekarang sedang bekerja."],
+            [267,"旅行中","りょこうちゅう","Sedang wisata","日本へ旅行中です。","Sedang wisata ke Jepang."],
+            [268,"観光地","かんこうち","Tempat wisata","有名な観光地です。","Tempat wisata terkenal."],
+            [269,"女性","じょせい","Wanita","女性が多いです。","Banyak wanita."],
+            [270,"男性","だんせい","Pria","男性のトイレです。","Toilet pria."],
+            [271,"動物","どうぶつ","Hewan","動物が好きです。","Suka hewan."],
+            [272,"空気","くうき","Udara","空気がきれいです。","Udaranya bersih."],
+            [273,"料金","りょうきん","Biaya / tarif","料金は千円です。","Tarifnya 1000 yen."],
+            [274,"無料","むりょう","Gratis","入場は無料です。","Masuknya gratis."],
+            [275,"明るい","あかるい","Terang","明るい部屋です。","Kamar yang terang."],
+            [276,"便利","べんり","Praktis","とても便利です。","Sangat praktis."],
+            [277,"一年中","いちねんじゅう","Sepanjang tahun","一年中暖かいです。","Hangat sepanjang tahun."],
+            [278,"受付","うけつけ","Penerima tamu","受付で聞きます。","Bertanya di resepsionis."],
+            [279,"広場","ひろば","Lapangan","広場で集まります。","Berkumpul di lapangan."],
+            [280,"問題","もんだい","Soal, masalah","問題ありません。","Tidak ada masalah."],
+            [281,"同じ","おなじ","Sama","同じ服を着ます。","Memakai baju yang sama."],
+            [282,"集まります","あつまります","Berkumpul","九時に集まります。","Berkumpul jam 9."],
+            [283,"始まります","はじまります","Mulai","授業が始まります。","Pelajaran dimulai."],
+            [284,"終わります","おわります","Selesai","仕事が終わります。","Pekerjaan selesai."],
+            [285,"中止します","ちゅうしします","Membatalkan","雨で中止します。","Batal karena hujan."],
+            [286,"教えます","おしえます","Memberitahu","道を教えます。","Memberitahu jalan."],
+            [287,"祭り","まつり","Perayaan","祭りが楽しいです。","Festivalnya seru."],
+            [288,"日本祭り","にほんまつり","Festival Jepang","日本祭りへ行きます。","Pergi ke festival Jepang."],
+            [289,"会場","かいじょう","Ruang pertemuan","会場は二階です。","Tempat acara di lantai 2."],
+            [290,"入場料","にゅうじょうりょう","Tarif masuk","入場料は五百円です。","Tiket masuk 500 yen."],
+            [291,"参加者","さんかしゃ","Peserta","参加者が多いです。","Pesertanya banyak."],
+            [292,"急ぎます","いそぎます","Buru-buru","時間がないので急ぎます。","Buru-buru karena tak ada waktu."],
+            [293,"決めます","きめます","Menentukan","日を決めます。","Menentukan tanggal."],
+            [294,"知ります","しります","Kenal, tahu","彼を知っています。","Saya kenal dia."],
+            [295,"正月","しょうがつ","Tahun baru","正月は国へ帰ります。","Tahun baru pulang kampung."],
+            [296,"年末","ねんまつ","Akhir tahun","年末は忙しいです。","Akhir tahun sibuk."],
+            [297,"年始","ねんし","Awal tahun","年始の休みです。","Libur awal tahun."],
+            [298,"親","おや","Orang tua","親に電話します。","Menelepon orang tua."],
+            [299,"忙しい","いそがしい","Sibuk","毎日忙しいです。","Sibuk setiap hari."],
+            [300,"特別","とくべつ","Istimewa, spesial","特別な日です。","Hari yang istimewa."],
+            [301,"帰国","きこく","Pulang ke negara","来月帰国します。","Bulan depan pulang negara."],
+            [302,"喜びます","よろこびます","Merasa senang","母が喜びます。","Ibu merasa senang."],
+            [303,"幸せ","しあわせ","Bahagia","幸せな生活です。","Kehidupan yang bahagia."],
+            [304,"成長","せいちょう","Pertumbuhan","子供の成長が速いです。","Pertumbuhan anak cepat."],
+            [305,"長生き","ながいき","Umur panjang","長生きしてください。","Semoga panjang umur."],
+            [306,"願い事","ねがいこと","Keinginan, harapan","願い事を書きます。","Menulis harapan."],
+            [307,"合格","ごうかく","Lulus","試験に合格しました。","Lulus ujian."],
+            [308,"試験","しけん","Ujian","明日、試験です。","Besok ada ujian."],
+            [309,"大人","おとな","Orang dewasa","大人になりました。","Sudah menjadi dewasa."],
+            [310,"~式(成人式)","~しき","Upacara ~","成人式に出ます。","Menghadiri upacara kedewasaan."],
+            [311,"~市(さいたま市)","~し","Kota ~","さいたま市に住みます。","Tinggal di kota Saitama."],
+            [312,"商品","しょうひん","Barang dagangan","商品を選びます。","Memilih barang dagangan."],
+            [313,"電気製品","でんきせいひん","Peralatan listrik","電気製品を買います。","Membeli peralatan listrik."],
+            [314,"電子レンジ","でんしレンジ","Microwave / oven","電子レンジで温めます。","Menghangatkan di microwave."],
+            [315,"~機(そうじ機)","~き","Mesin ~","そうじ機を使います。","Menggunakan penghisap debu."],
+            [316,"店員","てんいん","Penjaga toko","店員に聞きます。","Bertanya ke penjaga toko."],
+            [317,"調子","ちょうし","Keadaan, kondisi","調子がいいです。","Kondisinya baik."],
+            [318,"悪い","わるい","Jelek / buruk","天気が悪いです。","Cuacanya buruk."],
+            [319,"動きます","うごきます","Bergerak","時計が動きません。","Jamnya tidak bergerak."],
+            [320,"考えます","かんがえます","Berpikir","よく考えます。","Berpikir dengan baik."],
+            [321,"音","おと","Suara (benda)","大きい音です。","Suara yang keras."],
+            [322,"出ます","でます","Keluar","家を出ます。","Keluar dari rumah."],
+            [323,"機能","きのう","Fungsi","新しい機能です。","Fungsi yang baru."],
+            [324,"省エネ","しょうエネ","Penghematan energi","省エネのエアコンです。","AC hemat energi."],
+            [325,"日本製","にほんせい","Buatan Jepang","日本製はいいです。","Buatan Jepang bagus."],
+            [326,"重い","おもい","Berat","荷物が重いです。","Barangnya berat."],
+            [327,"軽い","かるい","Ringan","軽いかばんです。","Tas yang ringan."],
+            [328,"静か","しずか","Tenang","静かな所です。","Tempat yang tenang."],
+            [329,"早く","はやく","Cepat","早く寝ます。","Tidur lebih cepat."],
+            [330,"方(こっちの方)","ほう","Arah / sebelah","こっちの方がいいです。","Yang sebelah sini lebih bagus."],
+            [331,"洗います","あらいます","Mencuci","皿を洗います。","Mencuci piring."],
+            [332,"満足します","まんぞくします","Merasa puas","とても満足しました。","Saya sangat puas."],
+            [333,"京都","きょうと","Kyoto","京都へ行きます。","Pergi ke Kyoto."],
+            [334,"神社","じんじゃ","Kuil Shinto","神社にお参りします。","Berkunjung ke kuil Shinto."],
+            [335,"お寺","おてら","Kuil Buddha","古いお寺です。","Kuil yang tua."],
+            [336,"仏教","ぶっきょう","Agama Buddha","仏教を学びます。","Belajar agama Buddha."],
+            [337,"歴史","れきし","Sejarah","日本の歴史が好きです。","Suka sejarah Jepang."],
+            [338,"世界","せかい","Dunia","世界中を旅します。","Keliling dunia."],
+            [339,"中心","ちゅうしん","Pusat","町の中心です。","Pusat kota."],
+            [340,"~世紀","~せいき","Abad ~","8世紀のお寺です。","Kuil dari abad ke-8."],
+            [341,"~的","~てき","Bersifat ~ / ke-an","とても日本的です。","Sangat khas Jepang."],
+            [342,"日本的","にほんてき","Khas Jepang","日本的な建物です。","Bangunan khas Jepang."],
+            [343,"歴史的","れきしてき","Bersejarah","歴史的な場所です。","Tempat bersejarah."],
+            [344,"飲食","いんしょく","Makan minum","ここは飲食禁止です。","Dilarang makan minum di sini."],
+            [345,"禁止","きんし","Larangan","撮影禁止です。","Dilarang memotret."],
+            [346,"説明","せつめい","Penjelasan","説明を聞きます。","Mendengarkan penjelasan."],
+            [347,"道具","どうぐ","Peralatan","料理の道具です。","Peralatan masak."],
+            [348,"博物館","はくぶつかん","Museum","博物館を見学します。","Mengunjungi museum."],
+            [349,"必要","ひつよう","Perlu / kebutuhan","パスポートが必要です。","Perlu paspor."],
+            [350,"~階","~かい","Lantai ~","二階にあります。","Ada di lantai 2."],
+            [351,"油","あぶら","Minyak, oli","油を使います。","Menggunakan minyak."],
+            [352,"紙","かみ","Kertas","紙に書きます。","Menulis di kertas."],
+            [353,"温度","おんど","Suhu, derajat","温度が上がります。","Suhu naik."],
+            [354,"活動","かつどう","Kegiatan","クラブの活動です。","Kegiatan klub."],
+            [355,"会議室","かいぎしつ","Ruang rapat","会議室に集まります。","Berkumpul di ruang rapat."],
+            [356,"寒い","さむい","Dingin (suhu)","冬は寒いです。","Musim dingin itu dingin."],
+            [357,"出します","だします","Mengeluarkan, mengirim","手紙を出します。","Mengirim surat."],
+            [358,"~度","~ど","~ derajat","今日は28度です。","Hari ini 28 derajat."],
+            [359,"~点","~てん","Nilai ~","100点を取りました。","Mendapat nilai 100."],
+            [360,"服","ふく","Baju, pakaian","新しい服です。","Baju baru."],
+            [361,"自転車","じてんしゃ","Sepeda","自転車で行きます。","Pergi naik sepeda."],
+            [362,"自動車","じどうしゃ","Mobil","自動車の工場です。","Pabrik mobil."],
+            [363,"売ります","うります","Menjual","店でものを売ります。","Menjual barang di toko."],
+            [364,"貸します","かします","Meminjamkan","ペンを貸します。","Meminjamkan pena."],
+            [365,"返します","かえします","Mengembalikan","本を返します。","Mengembalikan buku."],
+            [366,"変わります","かわります","Berubah / berganti","天気が変わります。","Cuaca berubah."],
+            [367,"~用","~よう","Untuk keperluan ~","仕事用のかばんです。","Tas untuk kerja."],
+            [368,"子供用","こどもよう","Untuk anak-anak","子供用の靴です。","Sepatu untuk anak."],
+            [369,"人生","じんせい","Kehidupan","楽しい人生です。","Kehidupan yang menyenangkan."],
+            [370,"歌手","かしゅ","Penyanyi","有名な歌手です。","Penyanyi terkenal."],
+            [371,"選手","せんしゅ","Atlet, pemain","サッカー選手です。","Pemain sepak bola."],
+            [372,"画家","がか","Pelukis","画家になりたいです。","Ingin menjadi pelukis."],
+            [373,"作家","さっか","Pengarang","日本の作家です。","Pengarang Jepang."],
+            [374,"入学","にゅうがく","Masuk sekolah","大学に入学します。","Masuk universitas."],
+            [375,"卒業","そつぎょう","Lulus","高校を卒業します。","Lulus SMA."],
+            [376,"病気","びょうき","Sakit","病気で休みます。","Libur karena sakit."],
+            [377,"若い","わかい","Muda","若い人です。","Orang muda."],
+            [378,"生まれます","うまれます","Lahir","日本で生まれました。","Lahir di Jepang."],
+            [379,"思い出","おもいで","Kenangan","いい思い出です。","Kenangan yang indah."],
+            [380,"生活","せいかつ","Kehidupan","日本の生活です。","Kehidupan di Jepang."],
+            [381,"映画","えいが","Film","映画を見ます。","Menonton film."],
+            [382,"夫","おっと","Suami (sendiri)","夫と旅行します。","Berwisata bersama suami."],
+            [383,"妻","つま","Istri (sendiri)","妻が料理を作ります。","Istri memasak."],
+            [384,"両親","りょうしん","Orang tua","両親に会います。","Bertemu orang tua."],
+            [385,"不便","ふべん","Tidak praktis","少し不便です。","Agak tidak praktis."],
+            [386,"選びます","えらびます","Memilih","好きな色を選びます。","Memilih warna kesukaan."],
+            [387,"寝ます","ねます","Tidur","十一時に寝ます。","Tidur jam 11."],
+            [388,"サッカー場","サッカーじょう","Lapangan sepak bola","サッカー場へ行きます。","Pergi ke lapangan bola."],
+            [389,"試合","しあい","Pertandingan","今日、試合があります。","Hari ini ada pertandingan."],
+            [390,"日曜日","にちようび","Minggu","日曜日に遊びます。","Bermain hari Minggu."],
+            [391,"強い","つよい","Kuat","強いチームです。","Tim yang kuat."],
+            [392,"弱い","よわい","Lemah","風が弱いです。","Anginnya lemah."],
+            [393,"勝ちます","かちます","Menang","試合に勝ちました。","Menang pertandingan."],
+            [394,"負けます","まけます","Kalah","負けて残念です。","Sayang sekali kalah."],
+            [395,"~対~","~たい~","~ lawan ~","2対1で勝ちました。","Menang 2 lawan 1."],
+            [396,"庭","にわ","Halaman","庭に花があります。","Ada bunga di halaman."],
+            [397,"公園","こうえん","Taman","公園で休みます。","Istirahat di taman."],
+            [398,"病院","びょういん","Rumah sakit","病院へ行きます。","Pergi ke rumah sakit."],
+            [399,"交通","こうつう","Lalu lintas","交通が便利です。","Lalu lintasnya praktis."],
+            [400,"通勤","つうきん","Perjalanan ke kantor","電車で通勤します。","Pergi kerja naik kereta."],
+            [401,"安全","あんぜん","Keselamatan / aman","安全運転します。","Menyetir dengan aman."],
+            [402,"危ない","あぶない","Bahaya","ここは危ないです。","Di sini berbahaya."],
+            [403,"遠い","とおい","Jauh","駅は遠いです。","Stasiunnya jauh."],
+            [404,"勤めます","つとめます","Bekerja","銀行に勤めます。","Bekerja di bank."],
+            [405,"~以上","~いじょう","~ lebih","2時間以上かかります。","Memakan waktu lebih dari 2 jam."],
+            [406,"~以下","~いか","~ kurang","6万円以下です。","Kurang dari 60.000 yen."],
+            [407,"海外","かいがい","Luar negeri","海外で働きます。","Bekerja di luar negeri."],
+            [408,"食生活","しょくせいかつ","Pola makan","健康な食生活です。","Pola makan yang sehat."],
+            [409,"健康","けんこう","Kesehatan","健康にいいです。","Baik untuk kesehatan."],
+            [410,"家庭料理","かていりょうり","Masakan rumah","家庭料理が好きです。","Suka masakan rumah."],
+            [411,"材料","ざいりょう","Bahan","料理の材料を買います。","Membeli bahan masakan."],
+            [412,"量","りょう","Jumlah, kuantitas","量がちょうどいいです。","Jumlahnya pas."],
+            [413,"米","こめ","Beras","米を洗います。","Mencuci beras."],
+            [414,"~食","~しょく","Makan ~","一日三食食べます。","Makan 3 kali sehari."],
+            [415,"朝食","ちょうしょく","Makan pagi","朝食を食べました。","Sudah sarapan."],
+            [416,"昼食","ちゅうしょく","Makan siang","昼食はカレーです。","Makan siangnya kari."],
+            [417,"夕食","ゆうしょく","Makan malam","夕食を作ります。","Membuat makan malam."],
+            [418,"外食","がいしょく","Makan di luar","たまに外食します。","Kadang makan di luar."],
+            [419,"定食","ていしょく","Menu paket","魚定食を頼みます。","Pesan paket ikan."],
+            [420,"住所","じゅうしょ","Alamat","住所を書きます。","Menulis alamat."],
+            [421,"訪問","ほうもん","Kunjungan","友達の家を訪問します。","Mengunjungi rumah teman."],
+            [422,"経験","けいけん","Pengalaman","いい経験です。","Pengalaman yang baik."],
+            [423,"親切","しんせつ","Ramah","親切な人です。","Orang yang ramah."],
+            [424,"座ります","すわります","Duduk","椅子に座ります。","Duduk di kursi."],
+            [425,"立ちます","たちます","Berdiri","ここに立ちます。","Berdiri di sini."],
+            [426,"~観","~かん","Pandangan ~","人生観が変わりました。","Pandangan hidup berubah."],
+            [427,"約~","やく~","Kira-kira, sekitar","約6年間住んでいます。","Tinggal sekitar 6 tahun."],
+            [428,"計画","けいかく","Rencana, program","旅行の計画を立てます。","Membuat rencana wisata."],
+            [429,"自信","じしん","Percaya diri","自信があります。","Punya percaya diri."],
+            [430,"方法","ほうほう","Cara","勉強の方法です。","Cara belajar."],
+            [431,"目的","もくてき","Tujuan","目的は何ですか。","Apa tujuannya?"],
+            [432,"難しい","むずかしい","Sulit","漢字は難しいです。","Kanji itu sulit."],
+            [433,"通じます","つうじます","Tersampaikan / paham","日本語が通じます。","Bahasa Jepang dimengerti."],
+            [434,"習います","ならいます","Belajar kepada","先生に習います。","Belajar dari guru."],
+            [435,"学びます","まなびます","Belajar","大学で学びます。","Belajar di universitas."],
+            [436,"~級","~きゅう","Kelas, tingkat ~","N4の級を受けます。","Mengikuti tingkat N4."],
+            [437,"初級","しょきゅう","Kelas dasar","初級から始めます。","Mulai dari kelas dasar."],
+            [438,"中級","ちゅうきゅう","Kelas menengah","中級のクラスです。","Kelas menengah."],
+            [439,"上級","じょうきゅう","Kelas atas","上級の文法です。","Tata bahasa tingkat atas."],
+            [440,"相手","あいて","Pasangan, lawan","相手の話を聞きます。","Mendengarkan lawan bicara."],
+            [441,"気持ち","きもち","Perasaan","気持ちがいいです。","Perasaan nyaman."],
+            [442,"恋人","こいびと","Pacar","恋人と会います。","Bertemu dengan pacar."],
+            [443,"出会い","であい","Pertemuan","いい出会いでした。","Pertemuan yang baik."],
+            [444,"最近","さいきん","Akhir-akhir ini","最近忙しいです。","Akhir-akhir ini sibuk."],
+            [445,"最高","さいこう","Terbaik, tertinggi","最高の気分です。","Perasaan yang terbaik."],
+            [446,"出席","しゅっせき","Kehadiran","会議に出席します。","Hadir di rapat."],
+            [447,"招待","しょうたい","Undangan","友達を招待します。","Mengundang teman."],
+            [448,"~合う","~あう","Saling ~","駅で知り合いました。","Saling kenal di stasiun."],
+            [449,"社会人","しゃかいじん","Anggota masyarakat","来年から社会人です。","Tahun depan mulai bekerja."],
+            [450,"職場","しょくば","Tempat kerja","明るい職場です。","Tempat kerja yang ceria."],
+            [451,"給料","きゅうりょう","Gaji","給料日です。","Hari gajian."],
+            [452,"人間関係","にんげんかんけい","Hubungan antar manusia","人間関係がいいです。","Hubungan kerja baik."],
+            [453,"親友","しんゆう","Teman karib","大事な親友です。","Sahabat karib yang berharga."],
+            [454,"恋愛","れんあい","Percintaan, asmara","恋愛の映画です。","Film percintaan."],
+            [455,"相談","そうだん","Musyawarah / konsultasi","先生に相談します。","Berkonsultasi ke guru."],
+            [456,"心","こころ","Hati","心が温かいです。","Hatinya hangat."],
+            [457,"心配","しんぱい","Khawatir","心配しないでください。","Jangan khawatir."],
+            [458,"不安","ふあん","Kegelisahan, khawatir","少し不安です。","Agak merasa cemas."],
+            [459,"お客様","おきゃくさま","Tamu / pelanggan","お客様が来ました。","Pelanggan datang."],
+            [460,"手続き","てつづき","Prosedur","手続きをします。","Melakukan prosedur."],
+            [461,"飛行機","ひこうき","Pesawat terbang","飛行機に乗ります。","Naik pesawat."],
+            [462,"変更","へんこう","Perubahan","予定を変更します。","Mengubah jadwal."],
+            [463,"予定","よてい","Rencana / jadwal","明日の予定です。","Jadwal besok."],
+            [464,"利用","りよう","Penggunaan, pemakaian","バスを利用します。","Menggunakan bus."],
+            [465,"忘れ物","わすれもの","Benda tertinggal","忘れ物に注意して。","Hati-hati barang tertinggal."],
+            [466,"助けます","たすけます","Menolong","友達を助けます。","Menolong teman."],
+            [467,"~航空","~こうくう","Penerbangan ~","JF航空に乗ります。","Naik maskapai JF."],
+            [468,"~便","~びん","Penerbangan / pos","115便で行きます。","Pergi dengan penerbangan 115."],
+            [469,"体力","たいりょく","Stamina / kekuatan","体力をつけます。","Melatih stamina."],
+            [470,"協力","きょうりょく","Kerjasama","みんなで協力します。","Bekerja sama bersama."],
+            [471,"担当","たんとう","Petugas / penanggung jawab","担当の田中です。","Saya Tanaka, penanggung jawab."],
+            [472,"報告","ほうこく","Melapor","結果を報告します。","Melaporkan hasil."],
+            [473,"連絡","れんらく","Menghubungi","あとで連絡します。","Nanti saya hubungi."],
+            [474,"募集","ぼしゅう","Perekrutan","社員を募集します。","Merekrut karyawan."],
+            [475,"輸出","ゆしゅつ","Ekspor","車を輸出します。","Mengekspor mobil."],
+            [476,"輸入","ゆにゅう","Impor","野菜を輸入します。","Mengimpor sayuran."],
+            [477,"会話","かいわ","Percakapan","会話の練習をします。","Latihan percakapan."],
+            [478,"形","かたち","Bentuk","丸い形です。","Bentuknya bulat."],
+            [479,"漢字","かんじ","Kanji","漢字を覚えます。","Menghafal kanji."],
+            [480,"答え","こたえ","Jawaban","答えを書きます。","Menulis jawaban."],
+            [481,"質問","しつもん","Pertanyaan","質問があります。","Ada pertanyaan."],
+            [482,"正しい","ただしい","Benar","正しい答えです。","Jawaban yang benar."],
+            [483,"読解","どっかい","Pemahaman bacaan","読解の勉強です。","Belajar pemahaman bacaan."],
+            [484,"表現","ひょうげん","Pengucapan / ungkapan","いい表現ですね。","Ungkapan yang bagus."],
+            [485,"文","ぶん","Kalimat","短い文を作ります。","Membuat kalimat pendek."],
+            [486,"文型","ぶんけい","Pola kalimat","文型を練習します。","Melatih pola kalimat."],
+            [487,"文法","ぶんぽう","Tata bahasa","文法が難しいです。","Tata bahasanya sulit."],
+            [488,"もう一度","もういちど","Sekali lagi","もう一度お願いします。","Tolong sekali lagi."],
+            [489,"例","れい","Contoh","例を見てください。","Silakan lihat contoh."],
+            [490,"練習","れんしゅう","Latihan","毎日練習します。","Latihan setiap hari."],
+            [491,"~枚","~まい","~ lembar","紙を三枚ください。","Minta 3 lembar kertas."],
+            [492,"今週","こんしゅう","Minggu ini","今週は忙しいです。","Minggu ini sibuk."],
+            [493,"今度","こんど","Lain kali","今度また会いましょう。","Mari bertemu lain kali."],
+            [494,"横","よこ","Sebelah / samping","駅の横です。","Di sebelah stasiun."],
+            [495,"押します","おします","Menekan, mendorong","ボタンを押します。","Menekan tombol."],
+            [496,"引きます","ひきます","Menarik","ドアを引きます。","Menarik pintu."],
+            [497,"温泉","おんせん","Pemandian air panas","温泉に入ります。","Masuk pemandian air panas."],
+            [498,"来週","らいしゅう","Minggu depan","来週テストです。","Minggu depan ada ujian."],
+            [499,"犬","いぬ","Anjing","かわいい犬です。","Anjing yang lucu."],
+            [500,"夕方","ゆうがた","Sore","夕方に帰ります。","Pulang di sore hari."],
+            [501,"季節","きせつ","Musim","好きな季節は春です。","Musim favorit musim semi."],
+            [502,"昨日","きのう","Kemarin","昨日雨でした。","Kemarin hujan."],
+            [503,"明日","あした","Besok","明日行きましょう。","Mari pergi besok."],
+            [504,"食堂","しょくどう","Kantin","食堂で食べます。","Makan di kantin."],
+            [505,"銀行","ぎんこう","Bank","銀行へ行きます。","Pergi ke bank."],
+            [506,"受付","うけつけ","Resepsionis","受付は一階です。","Resepsionis di lantai 1."],
+            [507,"門","もん","Pintu gerbang","門を閉めます。","Menutup gerbang."],
+            [508,"登ります","のぼります","Mendaki","山に登ります。","Mendaki gunung."],
+            [509,"教科書","きょうかしょ","Buku panduan","教科書を開きます。","Membuka buku panduan."],
+            [510,"教室","きょうしつ","Ruang kelas","教室に入ります。","Masuk ruang kelas."],
+            [511,"参加します","さんかします","Berpartisipasi","祭りに参加します。","Ikut serta dalam festival."],
+            [512,"用意します","よういします","Menyiapkan","食事を用意します。","Menyiapkan makanan."],
+            [513,"牛肉","ぎゅうにく","Daging sapi","牛肉が安いです。","Daging sapi murah."],
+            [514,"豚肉","ぶたにく","Daging babi","豚肉は食べません。","Tidak makan daging babi."],
+            [515,"皿","さら","Piring","皿を並べます。","Menata piring."],
+            [516,"お湯","おゆ","Air panas","お湯を沸かします。","Merebus air panas."],
+            [517,"調理方法","ちょうりほうほう","Cara memasak","調理方法を見ます。","Melihat cara memasak."],
+            [518,"甘い","あまい","Manis","ケーキが甘いです。","Kuenya manis."],
+            [519,"辛い","からい","Pedas","カレーが辛いです。","Karinya pedas."],
+            [520,"数字","すうじ","Angka, bilangan","数字を書きます。","Menulis angka."],
+            [521,"机","つくえ","Meja","机の上です。","Di atas meja."],
+            [522,"都合","つごう","Keadaan / waktu luang","都合がいいです。","Waktunya cocok."],
+            [523,"用事","ようじ","Keperluan / urusan","用事があります。","Ada keperluan."],
+            [524,"氏名","しめい","Nama lengkap","氏名を記入します。","Mengisi nama lengkap."],
+            [525,"理由","りゆう","Alasan","理由を説明します。","Menjelaskan alasan."],
+            [526,"別に","べつに","Beda-beda / tidak begitu","別に問題ないです。","Tidak begitu masalah."],
+            [527,"連絡先","れんらくさき","Kontak yang dihubungi","連絡先を教えます。","Memberikan kontak."],
+            [528,"吸います","すいます","Menghisap","空気を吸います。","Menghirup udara."],
+            [529,"取ります","とります","Mengambil","塩を取ります。","Mengambil garam."],
+            [530,"伝えます","つたえます","Menyampaikan","伝言を伝えます。","Menyampaikan pesan."],
+            [531,"熱","ねつ","Demam","熱があります。","Saya demam."],
+            [532,"薬","くすり","Obat","薬を飲みます。","Minum obat."],
+            [533,"医者","いしゃ","Dokter","医者に行きます。","Pergi ke dokter."],
+            [534,"~才","~さい","Umur ~","二十才です。","Berumur 20 tahun."],
+            [535,"眠い","ねむい","Ngantuk","今日は眠いです。","Hari ini mengantuk."],
+            [536,"記入します","きにゅうします","Mengisi di kertas","名前を記入します。","Mengisi nama."],
+            [537,"顔","かお","Wajah","顔を洗います。","Mencuci muka."],
+            [538,"泣きます","なきます","Menangis","子供が泣きます。","Anak menangis."],
+            [539,"会計","かいけい","Pembayaran","会計をお願いします。","Minta tagihannya."],
+            [540,"電話番号","でんわばんごう","Nomor telepon","電話番号をメモします。","Mencatat nomor telepon."],
+            [541,"牛乳","ぎゅうにゅう","Susu sapi","牛乳を飲みます。","Minum susu."],
+            [542,"禁煙","きんえん","Larangan merokok","ここは禁煙です。","Di sini dilarang merokok."],
+            [543,"自由","じゆう","Bebas","自由に使ってください。","Silakan pakai bebas."],
+            [544,"切ります","きります","Memotong","紙を切ります。","Memotong kertas."],
+            [545,"焼きます","やきます","Memanggang","魚を焼きます。","Memanggang ikan."],
+            [546,"旅館","りょかん","Penginapan Jepang","旅館に泊まります。","Menginap di ryokan."],
+            [547,"遊びます","あそびます","Bermain","外で遊びます。","Bermain di luar."],
+            [548,"調べます","しらべます","Memeriksa / mencari","辞書で調べます。","Mencari di kamus."],
+            [549,"事故","じこ","Kecelakaan","事故がありました。","Terjadi kecelakaan."],
+            [550,"故障","こしょう","Kerusakan","テレビが故障です。","TV-nya rusak."],
+            [551,"指定席","していせき","Kursi pesanan","指定席を予約します。","Memesan kursi tetap."],
+            [552,"光ります","ひかります","Bercahaya, bersinar","星が光ります。","Bintang bersinar."],
+            [553,"お知らせ","おしらせ","Pengumuman","お知らせを読みます。","Membaca pengumuman."],
+            [554,"水道","すいどう","Saluran air / ledeng","水道の水です。","Air keran."],
+            [555,"工事","こうじ","Konstruksi","道の工事です。","Perbaikan jalan."],
+            [556,"場合","ばあい","Situasi / kesempatan","雨の場合は中止です。","Jika hujan dibatalkan."],
+            [557,"条件","じょうけん","Syarat, kondisi","いい条件です。","Kondisi yang bagus."],
+            [558,"開きます","ひらきます","Membuka / mengadakan","会を開きます。","Mengadakan pertemuan."],
+            [559,"生産します","せいさんします","Memproduksi","車を生産します。","Memproduksi mobil."],
+            [560,"体験","たいけん","Pengalaman langsung","日本の体験です。","Pengalaman di Jepang."],
+            [561,"国際交流","こくさいこうりゅう","Pertukaran budaya internasional","国際交流に参加します。","Ikut pertukaran budaya."],
+            [562,"申し込みます","もうしこみます","Melamar / mendaftar","試験に申し込みます。","Mendaftar ujian."],
+            [563,"昨年","さくねん","Tahun lalu","昨年始まりました。","Dimulai tahun lalu."],
+            [564,"毎年","まいとし","Setiap tahun","毎年行きます。","Pergi setiap tahun."],
+            [565,"袋","ふくろ","Kantong plastik / tas","袋はいりません。","Tidak perlu kantong."],
+            [566,"店長","てんちょう","Manajer toko","店長と話します。","Berbicara dengan manajer toko."],
+            [567,"全員","ぜんいん","Semuanya","全員集まりました。","Semua sudah berkumpul."],
+            [568,"習慣","しゅうかん","Kebiasaan","日本の習慣です。","Kebiasaan Jepang."],
+            [569,"普通","ふつう","Biasa","普通電車です。","Kereta lokal biasa."],
+            [570,"暗い","くらい","Gelap","部屋が暗いです。","Kamarnya gelap."],
+            [571,"怒ります","おこります","Marah","先生が怒りました。","Guru marah."],
+            [572,"入院します","にゅういんします","Masuk rumah sakit","昨日入院しました。","Kemarin masuk RS."],
+            [573,"退院します","たいいんします","Keluar rumah sakit","明日退院します。","Besok keluar RS."],
+            [574,"急に","きゅうに","Tiba-tiba","急に雨が降りました。","Tiba-tiba turun hujan."],
+            [575,"営業します","えいぎょうします","Buka / beroperasi","九時から営業します。","Buka mulai jam 9."],
+            [576,"案内します","あんないします","Memandu","町を案内します。","Memandu keliling kota."],
+            [577,"値段","ねだん","Harga","値段が高いです。","Harganya mahal."],
+            [578,"価格","かかく","Harga","価格が下がります。","Harganya turun."],
+            [579,"消費税","しょうひぜい","Pajak konsumen","消費税は10%です。","Pajak konsumen 10%."],
+            [580,"税別","ぜいべつ","Belum termasuk pajak","税別価格です。","Harga belum termasuk pajak."],
+            [581,"図書館","としょかん","Perpustakaan","図書館で勉強します。","Belajar di perpustakaan."],
+            [582,"開きます","あきます","Terbuka","ドアが開きます。","Pintu terbuka."],
+            [583,"閉まります","しまります","Tertutup","店が閉まります。","Toko tutup."],
+            [584,"利用します","りようします","Menggunakan","図書館を利用します。","Menggunakan perpustakaan."],
+            [585,"窓口","まどぐち","Konter, loket","窓口で手続きします。","Urus di loket."],
+            [586,"郵便局","ゆうびんきょく","Kantor pos","郵便局へ行きます。","Pergi ke kantor pos."],
+            [587,"近所","きんじょ","Tetangga / sekitar","近所の人です。","Orang sekitar/tetangga."],
+            [588,"自動","じどう","Otomatis","自動ドアです。","Pintu otomatis."],
+            [589,"危険","きけん","Bahaya","危険ですから注意。","Hati-hati karena bahaya."],
+            [590,"~種類","~しゅるい","~ macam, jenis","三種類あります。","Ada tiga jenis."],
+            [591,"消します","けします","Memadamkan / mematikan","電気を消します。","Mematikan lampu."],
+            [592,"捨てます","すてます","Membuang","ごみを捨てます。","Membuang sampah."],
+            [593,"分けます","わけます","Membagi / memilah","ごみを分けます。","Memilah sampah."],
+            [594,"燃えます","もえます","Terbakar","燃えるごみです。","Sampah yang mudah terbakar."],
+            [595,"設定します","せっていします","Mengeset, menyeting","時間を設定します。","Mengatur waktu."],
+            [596,"地震","じしん","Gempa","地震がありました。","Terjadi gempa."],
+            [597,"台風","たいふう","Angin topan","台風が近づいています。","Topan mendekat."],
+            [598,"声","こえ","Suara (benda hidup)","大きい声です。","Suara yang keras."],
+            [599,"大切な","たいせつな","Penting","大切な家族です。","Keluarga yang penting."],
+            [600,"進みます","すすみます","Maju / berlanjut","勉強が進みます。","Belajarnya maju."],
+            [601,"授業","じゅぎょう","Pelajaran","授業が楽しいです。","Pelajarannya menyenangkan."],
+            [602,"大変な","たいへんな","Berat / repot","大変ですね。","Berat sekali ya."],
+            [603,"困ります","こまります","Susah / bingung","道が分からず困ります。","Bingung tak tahu jalan."],
+            [604,"違います","ちがいます","Salah, berbeda","意味が違います。","Artinya berbeda."],
+            [605,"慣れます","なれます","Terbiasa","生活に慣れました。","Sudah terbiasa dengan hidup."],
+            [606,"増えます","ふえます","Bertambah","友達が増えました。","Teman bertambah."],
+            [607,"笑います","わらいます","Tertawa","みんなで笑います。","Tertawa bersama."],
+            [608,"苦労します","くろうします","Berusaha keras","最初は苦労しました。","Awalnya sangat susah payah."],
+            [609,"希望","きぼう","Harapan, keinginan","希望があります。","Punya harapan."],
+            [610,"特に","とくに","Terutama","特にこれが好きです。","Terutama saya suka ini."],
+            [611,"建てます","たてます","Mendirikan","家を建てます。","Membangun rumah."],
+            [612,"続けます","つづけます","Melanjutkan","毎日続けます。","Melanjutkan setiap hari."],
+            [613,"役に立ちます","やくにたちます","Bermanfaat","とても役に立ちます。","Sangat bermanfaat."]
+        ];
+
+        const KANJI_FURI_DICT = {"魚": "さかな", "肉": "にく", "卵": "たまご", "水": "みず", "食べます": "たべます", "飲みます": "のみます", "大きい": "おおきい", "小さい": "ちいさい", "新しい": "あたらしい", "古い": "ふるい", "時": "じ", "分": "ふん", "半": "はん", "月曜日": "げつようび", "火曜日": "かようび", "水曜日": "すいようび", "木曜日": "もくようび", "金曜日": "きんようび", "土曜日": "どようび", "日曜日": "にちようび", "言います": "いいます", "話します": "はなします", "読みます": "よみます", "見ます": "みます", "聞きます": "ききます", "書きます": "かきます", "一": "いち", "二": "に", "三": "さん", "四": "よん", "五": "ご", "六": "ろく", "七": "なな", "八": "はち", "九": "きゅう", "十": "じゅう", "年": "ねん", "月": "がつ", "日": "にち", "東": "ひがし", "西": "にし", "南": "みなみ", "北": "きた", "口": "ぐち", "東口": "ひがしぐち", "西口": "にしぐち", "南口": "みなみぐち", "北口": "きたぐち", "買います": "かいます", "買い物": "かいもの", "お金": "おかね", "円": "えん", "百": "ひゃく", "千": "せん", "万": "まん", "百円": "ひゃくえん", "千円": "せんえん", "一万円": "いちまんえん", "行きます": "いきます", "来ます": "きます", "会います": "あいます", "休みます": "やすみます", "日本": "にほん", "東京": "とうきょう", "私": "わたし", "父": "ちち", "母": "はは", "子供": "こども", "男": "おとこ", "女": "おんな", "人": "ひと", "お父さん": "おとうさん", "お母さん": "おかあさん", "何人": "なんにん", "国": "くに", "外国": "がいこく", "語": "ご", "日本語": "にほんご", "英語": "えいご", "中国語": "ちゅうごくご", "日本人": "にほんじん", "好き": "すき", "本": "ほん", "読書": "どくしょ", "何": "なに", "春": "はる", "夏": "なつ", "秋": "あき", "冬": "ふゆ", "今": "いま", "花": "はな", "海": "うみ", "山": "やま", "川": "かわ", "今日": "きょう", "天気": "てんき", "晴れ": "はれ", "雨": "あめ", "雪": "ゆき", "雲": "くも", "風": "かぜ", "空": "そら", "町": "まち", "店": "みせ", "人気": "にんき", "多い": "おおい", "少ない": "すくない", "高い": "たかい", "安い": "やすい", "広い": "ひろい", "道": "みち", "通り": "とおり", "右": "みぎ", "左": "ひだり", "一つ": "ひとつ", "二つ": "ふたつ", "赤い": "あかい", "青い": "あおい", "黒い": "くろい", "白い": "しろい", "時間": "じかん", "場所": "ばしょ", "駅": "えき", "出かけます": "でかけます", "待ちます": "まちます", "止まります": "とまります", "食事": "しょくじ", "仕事": "しごと", "前": "まえ", "後": "あと", "朝": "あさ", "昼": "ひる", "夜": "よる", "乗ります": "のります", "学校": "がっこう", "小学校": "しょうがっこう", "中学校": "ちゅうがっこう", "高校": "こうこう", "大学": "だいがく", "先生": "せんせい", "学生": "がくせい", "年生": "ねんせい", "勉強": "べんきょう", "文化": "ぶんか", "音楽": "おんがく", "旅行": "りょこう", "留学": "りゅうがく", "友達": "ともだち", "楽しい": "たのしい", "週": "しゅう", "回": "かい", "食べ物": "たべもの", "飲物": "のみもの", "お茶": "おちゃ", "お酒": "おさけ", "作ります": "つくります", "持っていきます": "もっていきます", "お願いします": "おねがいします", "料理": "りょうり", "味": "あじ", "色": "いろ", "野菜": "やさい", "少し": "すこし", "中": "なか", "入っています": "はいっています", "会社": "かいしゃ", "本社": "ほんしゃ", "支社": "ししゃ", "出張": "しゅっちょう", "空港": "くうこう", "出発": "しゅっぱつ", "到着": "とうちゃく", "午前": "ごぜん", "午後": "ごご", "自分": "じぶん", "電話": "でんわ", "電気": "でんき", "電車": "でんしゃ", "車": "くるま", "送ります": "おくります", "使います": "つかいます", "借ります": "かります", "体": "からだ", "頭": "あたま", "目": "め", "耳": "みみ", "手": "て", "足": "あし", "上": "うえ", "下": "した", "毎": "まい", "毎朝": "まいあさ", "毎日": "まいにち", "週末": "しゅうまつ", "元気": "げんき", "外": "そと", "起きます": "おきます", "歩きます": "あるきます", "走ります": "はしります", "泳ぎます": "およぎます", "お祝い": "おいわい", "誕生日": "たんじょうび", "結婚": "けっこん", "絵": "え", "写真": "しゃしん", "時計": "とけい", "着ます": "きます", "先": "せん", "先週": "せんしゅう", "今月": "こんげつ", "来年": "らいねん", "今年": "ことし", "去年": "きょねん", "家": "いえ", "思います": "おもいます", "自己紹介": "じこしょうかい", "名前": "なまえ", "意味": "いみ", "本屋": "ほんや", "近く": "ちかく", "住みます": "すみます", "働きます": "はたらきます", "番目": "ばんめ", "兄": "あに", "お兄さん": "おにいさん", "姉": "あね", "お姉さん": "おねえさん", "弟": "おとうと", "妹": "いもうと", "家族": "かぞく", "長い": "ながい", "短い": "みじかい", "低い": "ひくい", "上手": "じょうず", "歌": "うた", "歌います": "うたいます", "客": "きゃく", "注文": "ちゅうもん", "洋食": "ようしょく", "和食": "わしょく", "牛肉": "ぎゅうにく", "地方": "ちほう", "有名": "ゆうめい", "生": "なま", "冷たい": "つめたい", "ご飯": "ごはん", "塩": "しお", "全部": "ぜんぶ", "方": "かた", "食べ方": "たべかた", "熱い": "あつい", "苦手": "にがて", "入れます": "いれます", "木": "き", "森": "もり", "島": "しま", "自然": "しぜん", "船": "ふね", "暑い": "あつい", "帰ります": "かえります", "予約します": "よやくします", "運転します": "うんてんします", "旅行中": "りょこうちゅう", "観光地": "かんこうち", "女性": "じょせい", "男性": "だんせい", "動物": "どうぶつ", "空気": "くうき", "料金": "りょうきん", "無料": "むりょう", "明るい": "あかるい", "便利": "べんり", "一年中": "いちねんじゅう", "受付": "うけつけ", "広場": "ひろば", "問題": "もんだい", "同じ": "おなじ", "集まります": "あつまります", "始まります": "はじまります", "終わります": "おわります", "中止します": "ちゅうしします", "教えます": "おしえます", "祭り": "まつり", "日本祭り": "にほんまつり", "会場": "かいじょう", "入場料": "にゅうじょうりょう", "参加者": "さんかしゃ", "急ぎます": "いそぎます", "決めます": "きめます", "知ります": "しります", "正月": "しょうがつ", "年末": "ねんまつ", "年始": "ねんし", "親": "おや", "忙しい": "いそがしい", "特別": "とくべつ", "帰国": "きこく", "喜びます": "よろこびます", "幸せ": "しあわせ", "成長": "せいちょう", "長生き": "ながいき", "願い事": "ねがいこと", "合格": "ごうかく", "試験": "しけん", "大人": "おとな", "式": "しき", "市": "し", "商品": "しょうひん", "電気製品": "でんきせいひん", "電子レンジ": "でんしレンジ", "機": "き", "店員": "てんいん", "調子": "ちょうし", "悪い": "わるい", "動きます": "うごきます", "考えます": "かんがえます", "音": "おと", "出ます": "でます", "機能": "きのう", "省エネ": "しょうエネ", "日本製": "にほんせい", "重い": "おもい", "軽い": "かるい", "静か": "しずか", "早く": "はやく", "洗います": "あらいます", "満足します": "まんぞくします", "京都": "きょうと", "神社": "じんじゃ", "お寺": "おてら", "仏教": "ぶっきょう", "歴史": "れきし", "世界": "せかい", "中心": "ちゅうしん", "世紀": "せいき", "的": "てき", "日本的": "にほんてき", "歴史的": "れきしてき", "飲食": "いんしょく", "禁止": "きんし", "説明": "せつめい", "道具": "どうぐ", "博物館": "はくぶつかん", "必要": "ひつよう", "階": "かい", "油": "あぶら", "紙": "かみ", "温度": "おんど", "活動": "かつどう", "会議室": "かいぎしつ", "寒い": "さむい", "出します": "だします", "度": "ど", "点": "てん", "服": "ふく", "自転車": "じてんしゃ", "自動車": "じどうしゃ", "売ります": "うります", "貸します": "かします", "返します": "かえします", "変わります": "かわります", "用": "よう", "子供用": "こどもよう", "人生": "じんせい", "歌手": "かしゅ", "選手": "せんしゅ", "画家": "がか", "作家": "さっか", "入学": "にゅうがく", "卒業": "そつぎょう", "病気": "びょうき", "若い": "わかい", "生まれます": "うまれます", "思い出": "おもいで", "生活": "せいかつ", "映画": "えいが", "夫": "おっと", "妻": "つま", "両親": "りょうしん", "不便": "ふべん", "選びます": "えらびます", "寝ます": "ねます", "サッカー場": "サッカーじょう", "試合": "しあい", "強い": "つよい", "弱い": "よわい", "勝ちます": "かちます", "負けます": "まけます", "対": "たい", "庭": "にわ", "公園": "こうえん", "病院": "びょういん", "交通": "こうつう", "通勤": "つうきん", "安全": "あんぜん", "危ない": "あぶない", "遠い": "とおい", "勤めます": "つとめます", "以上": "いじょう", "以下": "いか", "海外": "かいがい", "食生活": "しょくせいかつ", "健康": "けんこう", "家庭料理": "かていりょうり", "材料": "ざいりょう", "量": "りょう", "米": "こめ", "食": "しょく", "朝食": "ちょうしょく", "昼食": "ちゅうしょく", "夕食": "ゆうしょく", "外食": "がいしょく", "定食": "ていしょく", "住所": "じゅうしょ", "訪問": "ほうもん", "経験": "けいけん", "親切": "しんせつ", "座ります": "すわります", "立ちます": "たちます", "観": "かん", "約": "やく", "計画": "けいかく", "自信": "じしん", "方法": "ほうほう", "目的": "もくてき", "難しい": "むずかしい", "通じます": "つうじます", "習います": "ならいます", "学びます": "まなびます", "級": "きゅう", "初級": "しょきゅう", "中級": "ちゅうきゅう", "上級": "じょうきゅう", "相手": "あいて", "気持ち": "きもち", "恋人": "こいびと", "出会い": "であい", "最近": "さいきん", "最高": "さいこう", "出席": "しゅっせき", "招待": "しょうたい", "合う": "あう", "社会人": "しゃかいじん", "職場": "しょくば", "給料": "きゅうりょう", "人間関係": "にんげんかんけい", "親友": "しんゆう", "恋愛": "れんあい", "相談": "そうだん", "心": "こころ", "心配": "しんぱい", "不安": "ふあん", "お客様": "おきゃくさま", "手続き": "てつづき", "飛行機": "ひこうき", "変更": "へんこう", "予定": "よてい", "利用": "りよう", "忘れ物": "わすれもの", "助けます": "たすけます", "航空": "こうくう", "便": "びん", "体力": "たいりょく", "協力": "きょうりょく", "担当": "たんとう", "報告": "ほうこく", "連絡": "れんらく", "募集": "ぼしゅう", "輸出": "ゆしゅつ", "輸入": "ゆにゅう", "会話": "かいわ", "形": "かたち", "漢字": "かんじ", "答え": "こたえ", "質問": "しつもん", "正しい": "ただしい", "読解": "どっかい", "表現": "ひょうげん", "文": "ぶん", "文型": "ぶんけい", "文法": "ぶんぽう", "もう一度": "もういちど", "例": "れい", "練習": "れんしゅう", "枚": "まい", "今週": "こんしゅう", "今度": "こんど", "横": "よこ", "押します": "おします", "引きます": "ひきます", "温泉": "おんせん", "来週": "らいしゅう", "犬": "いぬ", "夕方": "ゆうがた", "季節": "きせつ", "昨日": "きのう", "明日": "あした", "食堂": "しょくどう", "銀行": "ぎんこう", "門": "もん", "登ります": "のぼります", "教科書": "きょうかしょ", "教室": "きょうしつ", "参加します": "さんかします", "用意します": "よういします", "豚肉": "ぶたにく", "皿": "さら", "お湯": "おゆ", "調理方法": "ちょうりほうほう", "甘い": "あまい", "辛い": "からい", "数字": "すうじ", "机": "つくえ", "都合": "つごう", "用事": "ようじ", "氏名": "しめい", "理由": "りゆう", "別に": "べつに", "連絡先": "れんらくさき", "吸います": "すいます", "取ります": "とります", "伝えます": "つたえます", "熱": "ねつ", "薬": "くすり", "医者": "いしゃ", "才": "さい", "眠い": "ねむい", "記入します": "きにゅうします", "顔": "かお", "泣きます": "なきます", "会計": "かいけい", "電話番号": "でんわばんごう", "牛乳": "ぎゅうにゅう", "禁煙": "きんえん", "自由": "じゆう", "切ります": "きります", "焼きます": "やきます", "旅館": "りょかん", "遊びます": "あそびます", "調べます": "しらべます", "事故": "じこ", "故障": "こしょう", "指定席": "していせき", "光ります": "ひかります", "お知らせ": "おしらせ", "水道": "すいどう", "工事": "こうじ", "場合": "ばあい", "条件": "じょうけん", "開きます": "ひらきます", "生産します": "せいさんします", "体験": "たいけん", "国際交流": "こくさいこうりゅう", "申し込みます": "もうしこみます", "昨年": "さくねん", "毎年": "まいとし", "袋": "ふくろ", "店長": "てんちょう", "全員": "ぜんいん", "習慣": "しゅうかん", "普通": "ふつう", "暗い": "くらい", "怒ります": "おこります", "入院します": "にゅういんします", "退院します": "たいいんします", "急に": "きゅうに", "営業します": "えいぎょうします", "案内します": "あんないします", "値段": "ねだん", "価格": "かかく", "消費税": "しょうひぜい", "税別": "ぜいべつ", "図書館": "としょかん", "閉まります": "しまります", "利用します": "りようします", "窓口": "まどぐち", "郵便局": "ゆうびんきょく", "近所": "きんじょ", "自動": "じどう", "危険": "きけん", "種類": "しゅるい", "消します": "けします", "捨てます": "すてます", "分けます": "わけます", "燃えます": "もえます", "設定します": "せっていします", "地震": "じしん", "台風": "たいふう", "声": "こえ", "大切な": "たいせつな", "進みます": "すすみます", "授業": "じゅぎょう", "大変な": "たいへんな", "困ります": "こまります", "違います": "ちがいます", "慣れます": "なれます", "増えます": "ふえます", "笑います": "わらいます", "苦労します": "くろうします", "希望": "きぼう", "特に": "とくに", "建てます": "たてます", "続けます": "つづけます", "役に立ちます": "やくにたちます", "先月": "せんげつ", "来月": "らいげつ", "手紙": "てがみ", "部屋": "へや", "椅子": "いす", "靴": "くつ", "傘": "かさ", "気": "き", "大切": "たいせつ", "大変": "たいへん", "簡単": "かんたん", "三回": "さんかい", "一回": "いっかい", "二人": "ふたり", "三人": "さんにん", "四人": "よにん", "五人": "ごにん", "物": "もの", "所": "ところ", "事": "こと", "一番": "いちばん", "着きます": "つきます", "入ります": "はいります", "分かります": "わかります", "閉めます": "しめます", "食べ": "たべ", "飲み": "のみ", "買い": "かい", "行き": "いき", "来ま": "きま", "会い": "あい", "休み": "やすみ", "読み": "よみ", "書き": "かき", "聞き": "きき", "話し": "はなし", "言い": "いい", "待ち": "まち", "帰り": "かえり", "作り": "つくり", "使い": "つかい", "働き": "はたらき", "住み": "すみ", "乗り": "のり"};
+        const FURI_KEYS = Object.keys(KANJI_FURI_DICT).sort((a, b) => b.length - a.length);
+        const FURI_REGEX = new RegExp(FURI_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+
+        function toFurigana(text) {
+            if (!text) return '';
+            return text.replace(FURI_REGEX, match => KANJI_FURI_DICT[match] || match);
+        }
+
+        const allCards = RAW_KANJI_613.map(([id, kanji, reading, meaning, sentJp, sentId]) => ({
+            id, kanji, reading, meaning, sentJp, sentFuri: toFurigana(sentJp), sentId
+        }));
+
+        const STORAGE_KEY_MASTERED = 'jft_kanji_613_mastered';
+        const STORAGE_KEY_THEME = 'jft_kanji_613_theme';
+        const ITEMS_PER_PAGE = 50;
+
+        let masteredIds = new Set();
+        let currentFilter = 'all'; // 'all' | 'unmastered' | 'mastered'
+        let isShuffle = false;
+        let deckCards = [];
+        let currentIndex = 0;
+        let currentPage = 1;
+
+        function initApp() {
+            const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'dark';
+            applyTheme(savedTheme);
+
+            const savedMastered = localStorage.getItem(STORAGE_KEY_MASTERED);
+            if (savedMastered) {
+                try {
+                    masteredIds = new Set(JSON.parse(savedMastered));
+                } catch (e) {
+                    masteredIds = new Set();
+                }
+            }
+
+            updateStats();
+            updateFilterTabsUI();
+            updateShuffleUI();
+            rebuildDeck();
+            renderVocabList();
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                icon.textContent = '☀️';
+                label.textContent = 'Tema Terang';
+            } else {
+                html.classList.remove('dark');
+                icon.textContent = '🌙';
+                label.textContent = 'Tema Gelap';
+            }
+            localStorage.setItem(STORAGE_KEY_THEME, theme);
+        }
+
+        function toggleTheme() {
+            applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+        }
+
+        function saveMastered() {
+            localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify([...masteredIds]));
+        }
+
+        function updateStats() {
+            const total = allCards.length;
+            const mastered = allCards.filter(c => masteredIds.has(c.id)).length;
+            const unmastered = total - mastered;
+            const pct = total ? Math.round((mastered / total) * 100) : 0;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statMastered').textContent = mastered;
+            document.getElementById('statUnmastered').textContent = unmastered;
+            document.getElementById('progressText').textContent = `${mastered} / ${total} (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function getFilteredCards() {
+            if (currentFilter === 'unmastered') return allCards.filter(c => !masteredIds.has(c.id));
+            if (currentFilter === 'mastered') return allCards.filter(c => masteredIds.has(c.id));
+            return allCards;
+        }
+
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            currentIndex = 0;
+            currentPage = 1;
+            updateFilterTabsUI();
+            rebuildDeck();
+            renderVocabList();
+        }
+
+        function updateFilterTabsUI() {
+            const tabs = ['all', 'unmastered', 'mastered'];
+            tabs.forEach(key => {
+                const el = document.getElementById(`tab-${key}`);
+                if (key === currentFilter) {
+                    el.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-sky-600 dark:bg-neon-blue text-white dark:text-[#05050A] dark:neon-glow-blue shadow-sm";
+                } else {
+                    el.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+                }
+            });
+        }
+
+        function toggleShuffle() {
+            isShuffle = !isShuffle;
+            currentIndex = 0;
+            updateShuffleUI();
+            rebuildDeck();
+        }
+
+        function updateShuffleUI() {
+            const btn = document.getElementById('shuffleBtn');
+            const text = document.getElementById('shuffleText');
+            if (isShuffle) {
+                text.textContent = 'Acak: ON';
+                btn.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-amber-500 dark:border-neon-yellow bg-amber-400 dark:bg-neon-yellow/20 text-slate-900 dark:text-neon-yellow dark:neon-glow-yellow transition-all cursor-pointer";
+            } else {
+                text.textContent = 'Acak: OFF';
+                btn.className = "flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:border-sky-400 dark:hover:border-neon-blue transition-all cursor-pointer";
+            }
+        }
+
+        function rebuildDeck() {
+            const filtered = getFilteredCards();
+            deckCards = isShuffle ? shuffleArray(filtered) : [...filtered];
+            if (currentIndex >= deckCards.length) {
+                currentIndex = Math.max(0, deckCards.length - 1);
+            }
+            renderCurrentCard();
+        }
+
+        function renderCurrentCard() {
+            const wrapper = document.getElementById('cardWrapper');
+            const empty = document.getElementById('emptyState');
+            const actionControls = document.getElementById('actionControls');
+            const navControls = document.getElementById('navControls');
+            const flashcard = document.getElementById('flashcard');
+
+            flashcard.classList.remove('flipped');
+
+            if (deckCards.length === 0) {
+                wrapper.classList.add('hidden');
+                actionControls.classList.add('hidden');
+                navControls.classList.add('hidden');
+                empty.classList.remove('hidden');
+                document.getElementById('cardCounter').textContent = '0 Kartu';
+                const badge = document.getElementById('cardStatusBadge');
+                badge.textContent = '-';
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-500";
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            actionControls.classList.remove('hidden');
+            navControls.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            const card = deckCards[currentIndex];
+            const isMastered = masteredIds.has(card.id);
+
+            document.getElementById('cardCounter').textContent = `Kartu ${currentIndex + 1} dari ${deckCards.length}`;
+            const badge = document.getElementById('cardStatusBadge');
+            if (isMastered) {
+                badge.textContent = '✓ Sudah Dihafal';
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-neon-yellow/20 text-amber-800 dark:text-neon-yellow border border-amber-300 dark:border-neon-yellow/50";
+            } else {
+                badge.textContent = '• Belum Dihafal';
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/40";
+            }
+
+            document.getElementById('frontNumber').textContent = `#${card.id}`;
+            document.getElementById('frontKanji').textContent = card.kanji;
+            document.getElementById('backNumber').textContent = `#${card.id}`;
+            document.getElementById('backKanji').textContent = card.kanji;
+            document.getElementById('backReading').textContent = card.reading;
+            document.getElementById('backMeaning').textContent = card.meaning;
+            document.getElementById('backSentenceJp').textContent = card.sentJp;
+            document.getElementById('backSentenceFuri').textContent = card.sentFuri;
+            document.getElementById('backSentenceId').textContent = card.sentId;
+        }
+
+        // Efek suara halus (Web Audio API, tidak berisik)
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playSoftSound(type) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            if (type === 'flip') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(360, now);
+                osc.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.035, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'nav') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(290, now);
+                osc.frequency.exponentialRampToValueAtTime(340, now + 0.05);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.02, now + 0.01);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'mastered') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.setValueAtTime(659.25, now + 0.07);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.03, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.24);
+            } else if (type === 'unmastered') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(330, now);
+                osc.frequency.exponentialRampToValueAtTime(240, now + 0.12);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(0.025, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.16);
+            }
+        }
+
+        function triggerCardEnterAnim() {
+            const wrapper = document.getElementById('cardWrapper');
+            if (!wrapper) return;
+            wrapper.classList.remove('card-enter');
+            void wrapper.offsetWidth;
+            wrapper.classList.add('card-enter');
+        }
+
+        function flipCard() {
+            if (deckCards.length === 0) return;
+            document.getElementById('flashcard').classList.toggle('flipped');
+            playSoftSound('flip');
+        }
+
+        function nextCard() {
+            if (deckCards.length === 0) return;
+            if (isShuffle && deckCards.length > 1) {
+                let nextIdx;
+                do {
+                    nextIdx = Math.floor(Math.random() * deckCards.length);
+                } while (nextIdx === currentIndex);
+                currentIndex = nextIdx;
+            } else {
+                currentIndex = (currentIndex + 1) % deckCards.length;
+            }
+            renderCurrentCard();
+            triggerCardEnterAnim();
+            playSoftSound('nav');
+        }
+
+        function prevCard() {
+            if (deckCards.length === 0) return;
+            currentIndex = (currentIndex - 1 + deckCards.length) % deckCards.length;
+            renderCurrentCard();
+            triggerCardEnterAnim();
+            playSoftSound('nav');
+        }
+
+        function markCard(mastered) {
+            if (deckCards.length === 0) return;
+            const card = deckCards[currentIndex];
+            if (mastered) masteredIds.add(card.id);
+            else masteredIds.delete(card.id);
+            playSoftSound(mastered ? 'mastered' : 'unmastered');
+
+            saveMastered();
+            updateStats();
+            renderVocabList();
+
+            if ((currentFilter === 'unmastered' && mastered) || (currentFilter === 'mastered' && !mastered)) {
+                rebuildDeck();
+            } else {
+                nextCard();
+            }
+        }
+
+        function toggleVocabStatus(id) {
+            if (masteredIds.has(id)) masteredIds.delete(id);
+            else masteredIds.add(id);
+
+            saveMastered();
+            updateStats();
+            rebuildDeck();
+            renderVocabList();
+        }
+
+        function onSearchInput() {
+            currentPage = 1;
+            renderVocabList();
+        }
+
+        function changePage(delta) {
+            const totalItems = getSearchAndFilteredList().length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+            currentPage = Math.min(totalPages, Math.max(1, currentPage + delta));
+            renderVocabList();
+        }
+
+        function getSearchAndFilteredList() {
+            const base = getFilteredCards();
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            if (!q) return base;
+            return base.filter(item =>
+                String(item.id).includes(q) ||
+                item.kanji.toLowerCase().includes(q) ||
+                item.reading.toLowerCase().includes(q) ||
+                item.meaning.toLowerCase().includes(q) ||
+                item.sentJp.toLowerCase().includes(q) ||
+                item.sentId.toLowerCase().includes(q)
+            );
+        }
+
+        function renderVocabList() {
+            const container = document.getElementById('vocabList');
+            const filtered = getSearchAndFilteredList();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            document.getElementById('listCountBadge').textContent = `${filtered.length} item`;
+            document.getElementById('pageIndicator').textContent = `${currentPage} / ${totalPages}`;
+            document.getElementById('pageInfoBottom').textContent = `Halaman ${currentPage} dari ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+            document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-500 dark:text-slate-400">Tidak ada kosakata yang cocok.</div>`;
+                return;
+            }
+
+            const start = (currentPage - 1) * ITEMS_PER_PAGE;
+            const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+            container.innerHTML = pageItems.map(item => {
+                const isMastered = masteredIds.has(item.id);
+                return `
+                <div class="rounded-2xl p-4 bg-white dark:bg-[#11182C] border ${isMastered ? 'border-amber-400/70 dark:border-neon-yellow/50' : 'border-slate-200 dark:border-slate-800'} transition-all hover:border-sky-400 dark:hover:border-neon-blue/60 flex flex-col justify-between gap-2.5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5">
+                            <span class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-neon-blue shrink-0">#${item.id}</span>
+                            <div>
+                                <div class="flex items-baseline gap-2 flex-wrap">
+                                    <span class="font-jp text-xl sm:text-2xl font-black text-slate-900 dark:text-white">${item.kanji}</span>
+                                    <span class="font-jp text-sm font-semibold text-sky-600 dark:text-neon-blue">${item.reading}</span>
+                                </div>
+                                <div class="text-sm font-bold text-amber-600 dark:text-neon-yellow">${item.meaning}</div>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleVocabStatus(${item.id})" class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
+                            isMastered
+                            ? 'bg-amber-400/20 dark:bg-neon-yellow/15 text-amber-700 dark:text-neon-yellow border-amber-400 dark:border-neon-yellow/60'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-amber-400 dark:hover:border-neon-yellow'
+                        }">
+                            ${isMastered ? '✓ Sudah Hafal' : 'Belum Hafal'}
+                        </button>
+                    </div>
+
+                    <div class="rounded-xl p-2.5 bg-slate-50 dark:bg-[#0D1426] border border-slate-200/80 dark:border-slate-800/80 space-y-0.5">
+                        <div class="font-jp text-sm font-bold text-slate-800 dark:text-slate-100">${item.sentJp}</div>
+                        <div class="font-jp text-xs font-semibold text-sky-600 dark:text-sky-300">${item.sentFuri}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400">${item.sentId}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+        function confirmReset() {
+            masteredIds.clear();
+            saveMastered();
+            updateStats();
+            rebuildDeck();
+            renderVocabList();
+            closeResetModal();
+        }
+
+        // Keyboard shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.key === 'ArrowRight') {
+                nextCard();
+            } else if (e.key === 'ArrowLeft') {
+                prevCard();
+            } else if (e.key === '1') {
+                markCard(true);
+            } else if (e.key === '2') {
+                markCard(false);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+    <!-- Watermark -->
+    <div class="watermark-badge">By @sastra_adhyct</div>
+
+</body>
+</html>
